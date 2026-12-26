@@ -1,0 +1,880 @@
+/* =========================================================
+   REGISTER — RéseauPro
+   Wizard 3 étapes · Icons intégrés · Responsive
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. Variables
+   --------------------------------------------------------- */
+:root {
+
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --primary-light: #eef2ff;
+    --primary-soft: rgba(79, 70, 229, 0.12);
+
+    --text: #1e293b;
+    --text-soft: #64748b;
+    --text-muted: #94a3b8;
+
+    --border: #e2e8f0;
+
+    --bg: #f8fafc;
+    --card: #ffffff;
+
+    --danger: #ef4444;
+    --success: #10b981;
+
+    --radius: 16px;
+    --radius-sm: 10px;
+
+    --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+
+    --transition: 0.25s ease;
+}
+
+/* ---------------------------------------------------------
+   2. Reset doux
+   --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------------------------------------------------------
+   3. Layout principal
+   --------------------------------------------------------- */
+body {
+
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    background:
+        radial-gradient(circle at 15% 15%, #e0e7ff 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, #fce7f3 0%, transparent 45%),
+        linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+
+    background-attachment: fixed;
+
+    min-height: 100vh;
+
+    color: var(--text);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px 20px;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    line-height: 1.5;
+}
+
+.container {
+
+    width: 100%;
+    max-width: 560px;
+
+    background: var(--card);
+
+    border-radius: var(--radius);
+
+    padding: 40px 40px 32px;
+
+    box-shadow: var(--shadow-md);
+
+    border: 1px solid rgba(226, 232, 240, 0.8);
+
+    position: relative;
+
+    overflow: hidden;
+
+    animation: fadeInUp 0.5s ease both;
+}
+
+.container::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary) 0%,
+        #8b5cf6 50%,
+        #ec4899 100%
+    );
+}
+
+@keyframes fadeInUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------------------------------------------------------
+   4. En-tête
+   --------------------------------------------------------- */
+.register-header {
+
+    text-align: center;
+
+    margin-bottom: 26px;
+}
+
+.register-logo {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+
+    color: #ffffff;
+
+    border-radius: 16px;
+
+    font-size: 1.5rem;
+
+    margin-bottom: 16px;
+
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+}
+
+.container h2 {
+
+    font-family: 'Sora', sans-serif;
+
+    font-size: 1.65rem;
+
+    font-weight: 700;
+
+    letter-spacing: -0.02em;
+
+    color: var(--text);
+
+    margin-bottom: 6px;
+}
+
+.register-subtitle {
+
+    font-size: 0.88rem;
+
+    color: var(--text-soft);
+}
+
+/* ---------------------------------------------------------
+   5. Indicateur de progression
+   --------------------------------------------------------- */
+.steps-indicator {
+
+    margin-bottom: 30px;
+
+    position: relative;
+}
+
+.steps-progress {
+
+    position: absolute;
+
+    top: 15px;
+    left: 30px;
+    right: 30px;
+
+    height: 2px;
+
+    background: var(--border);
+
+    border-radius: 2px;
+
+    z-index: 0;
+}
+
+.steps-progress-bar {
+
+    height: 100%;
+
+    width: 0%;
+
+    background: linear-gradient(90deg, var(--primary) 0%, #8b5cf6 100%);
+
+    border-radius: 2px;
+
+    transition: width 0.4s ease;
+}
+
+.steps-dots {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    position: relative;
+
+    z-index: 1;
+}
+
+.step-dot {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+    flex: 1;
+
+    transition: var(--transition);
+}
+
+.step-dot-number {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    border: 2px solid var(--border);
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    color: var(--text-muted);
+
+    transition: var(--transition);
+}
+
+.step-dot.active .step-dot-number {
+
+    background: var(--primary);
+
+    border-color: var(--primary);
+
+    color: #ffffff;
+
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.step-dot.current .step-dot-number {
+
+    transform: scale(1.1);
+
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4);
+}
+
+.step-dot-label {
+
+    font-size: 0.75rem;
+
+    font-weight: 500;
+
+    color: var(--text-muted);
+
+    transition: var(--transition);
+}
+
+.step-dot.active .step-dot-label {
+
+    color: var(--primary);
+
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------
+   6. Étapes (wizard)
+   --------------------------------------------------------- */
+.step {
+
+    display: none;
+
+    animation: stepIn 0.35s ease both;
+}
+
+.step.active {
+
+    display: block;
+}
+
+@keyframes stepIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.step-title {
+
+    font-family: 'Sora', sans-serif;
+
+    font-size: 1.05rem;
+
+    font-weight: 600;
+
+    color: var(--text);
+
+    margin-bottom: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.step-title i {
+
+    color: var(--primary);
+
+    font-size: 1rem;
+}
+
+/* ---------------------------------------------------------
+   7. Groupes d'input
+   --------------------------------------------------------- */
+.input-group {
+
+    margin-bottom: 16px;
+}
+
+.input-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+}
+
+.input-label {
+
+    display: block;
+
+    font-size: 0.82rem;
+
+    font-weight: 600;
+
+    color: var(--text-soft);
+
+    margin-bottom: 8px;
+
+    letter-spacing: 0.02em;
+}
+
+.input-optional {
+
+    font-weight: 400;
+
+    font-size: 0.75rem;
+
+    color: var(--text-muted);
+
+    margin-left: 4px;
+}
+
+.input-wrapper {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+/* ---------------------------------------------------------
+   8. Icône intégrée
+   --------------------------------------------------------- */
+.input-icon {
+
+    position: absolute;
+
+    left: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-muted);
+
+    font-size: 0.95rem;
+
+    pointer-events: none;
+
+    transition: color var(--transition);
+
+    z-index: 1;
+}
+
+/* ---------------------------------------------------------
+   9. Inputs & select
+   --------------------------------------------------------- */
+.input-wrapper input,
+.input-wrapper select {
+
+    width: 100%;
+
+    padding: 13px 16px 13px 46px;
+
+    font-size: 0.95rem;
+
+    font-family: inherit;
+
+    color: var(--text);
+
+    background: var(--bg);
+
+    border: 1.5px solid var(--border);
+
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    transition: var(--transition);
+
+    line-height: 1.4;
+
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.input-wrapper input::placeholder {
+
+    color: var(--text-muted);
+}
+
+.input-wrapper input:hover,
+.input-wrapper select:hover {
+
+    border-color: #cbd5e1;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+
+    border-color: var(--primary);
+
+    background: #ffffff;
+
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.input-wrapper:focus-within .input-icon {
+
+    color: var(--primary);
+}
+
+/* Select → chevron custom */
+.input-wrapper select {
+
+    padding-right: 42px;
+
+    background-image:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+
+    background-repeat: no-repeat;
+
+    background-position: right 16px center;
+
+    cursor: pointer;
+}
+
+/* Inputs password → place pour le toggle */
+.input-wrapper input[type="password"] {
+
+    padding-right: 50px;
+}
+
+/* ---------------------------------------------------------
+   10. Bouton toggle password
+   --------------------------------------------------------- */
+.toggle-password-btn {
+
+    position: absolute;
+
+    right: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: 8px;
+
+    color: var(--text-muted);
+
+    font-size: 0.95rem;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.toggle-password-btn:hover {
+
+    background: var(--primary-soft);
+
+    color: var(--primary);
+}
+
+.toggle-password-btn:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+   11. Actions (Suivant / Retour / S'inscrire)
+   --------------------------------------------------------- */
+.step-actions {
+
+    display: grid;
+
+    grid-template-columns: auto 1fr;
+
+    gap: 10px;
+
+    margin-top: 24px;
+}
+
+.step-actions.single {
+
+    grid-template-columns: 1fr;
+}
+
+.btn-next,
+.btn-prev,
+.btn-submit {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 13px 22px;
+
+    font-family: inherit;
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.01em;
+
+    border: none;
+
+    border-radius: var(--radius-sm);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+    white-space: nowrap;
+}
+
+/* Bouton principal */
+.btn-next,
+.btn-submit {
+
+    color: #ffffff;
+
+    background: linear-gradient(135deg, var(--primary) 0%, #6d28d9 100%);
+
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+}
+
+.btn-next:hover,
+.btn-submit:hover {
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 12px 25px rgba(79, 70, 229, 0.35);
+}
+
+.btn-next:active,
+.btn-submit:active {
+
+    transform: translateY(0);
+}
+
+/* Bouton secondaire */
+.btn-prev {
+
+    color: var(--text-soft);
+
+    background: var(--bg);
+
+    border: 1.5px solid var(--border);
+}
+
+.btn-prev:hover {
+
+    background: #ffffff;
+
+    border-color: var(--primary);
+
+    color: var(--primary);
+}
+
+/* Flèches animées */
+.btn-next i,
+.btn-submit i {
+
+    font-size: 0.8rem;
+
+    transition: transform var(--transition);
+}
+
+.btn-next:hover i.fa-arrow-right {
+
+    transform: translateX(3px);
+}
+
+.btn-prev:hover i.fa-arrow-left {
+
+    transform: translateX(-3px);
+}
+
+.btn-submit:disabled,
+.btn-next:disabled,
+.btn-prev:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+/* ---------------------------------------------------------
+   12. Message — Fallback (register.js écrase .auth-msg)
+   --------------------------------------------------------- */
+#msg,
+.auth-msg {
+
+    margin-top: 18px;
+
+    font-size: 0.85rem;
+
+    text-align: center;
+
+    min-height: 20px;
+
+    font-weight: 500;
+
+    transition: var(--transition);
+
+    display: block;
+}
+
+#msg.success,
+.auth-msg.success {
+
+    color: var(--success);
+
+    font-weight: 600;
+
+    padding: 10px 14px;
+
+    background: rgba(16, 185, 129, 0.08);
+
+    border-radius: 8px;
+
+    border-left: 3px solid var(--success);
+}
+
+#msg.error,
+.auth-msg.error {
+
+    color: var(--danger);
+
+    font-weight: 600;
+
+    padding: 10px 14px;
+
+    background: rgba(239, 68, 68, 0.08);
+
+    border-radius: 8px;
+
+    border-left: 3px solid var(--danger);
+}
+
+/* ---------------------------------------------------------
+   13. Footer
+   --------------------------------------------------------- */
+.register-footer {
+
+    margin-top: 24px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    font-size: 0.87rem;
+
+    color: var(--text-soft);
+}
+
+.register-footer a {
+
+    color: var(--primary);
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    margin-left: 4px;
+
+    transition: var(--transition);
+}
+
+.register-footer a:hover {
+
+    color: var(--primary-dark);
+
+    text-decoration: underline;
+}
+
+/* ---------------------------------------------------------
+   14. Responsive
+   --------------------------------------------------------- */
+@media (max-width: 620px) {
+
+    body {
+        padding: 16px;
+        align-items: flex-start;
+        padding-top: 32px;
+    }
+
+    .container {
+        padding: 28px 22px 24px;
+        border-radius: 14px;
+    }
+
+    .container h2 {
+        font-size: 1.4rem;
+    }
+
+    .register-logo {
+        width: 52px;
+        height: 52px;
+        font-size: 1.35rem;
+    }
+
+    .input-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .step-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .step-actions .btn-prev {
+        order: 2;
+    }
+
+    .step-actions .btn-next,
+    .step-actions .btn-submit {
+        order: 1;
+    }
+
+    .step-dot-label {
+        font-size: 0.7rem;
+    }
+
+    .step-dot-number {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+    }
+
+    .input-wrapper input,
+    .input-wrapper select {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .container {
+        padding: 24px 18px 20px;
+    }
+
+    .step-dot-label {
+        display: none;
+    }
+}
+
+/* ---------------------------------------------------------
+   15. Accessibilité
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+
+    outline: 2px solid var(--primary);
+
+    outline-offset: 2px;
+}

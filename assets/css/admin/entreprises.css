@@ -1,0 +1,682 @@
+/* ==========================================================================
+   ENTREPRISES.CSS — Admin > Entreprises
+   ========================================================================== */
+
+:root {
+    --ent-primary: #3b5bfd;
+    --ent-primary-soft: rgba(59, 91, 253, 0.1);
+    --ent-danger: #dc2626;
+    --ent-danger-soft: rgba(220, 38, 38, 0.08);
+    --ent-success: #16a34a;
+    --ent-success-soft: rgba(22, 163, 74, 0.1);
+    --ent-warning: #d97706;
+    --ent-warning-soft: rgba(217, 119, 6, 0.1);
+
+    --ent-text-primary: #1a2340;
+    --ent-text-secondary: #5b6478;
+    --ent-text-muted: #8891a3;
+
+    --ent-border: rgba(30, 41, 80, 0.08);
+    --ent-radius-lg: 16px;
+    --ent-radius-md: 10px;
+    --ent-radius-sm: 6px;
+    --ent-radius-pill: 999px;
+
+    --ent-shadow: 0 12px 36px rgba(20, 24, 40, 0.16);
+    --ent-transition: 0.18s ease;
+}
+
+.ent-page {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    color: var(--ent-text-primary);
+    padding: 4px;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.ent-header-title h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.ent-header-title p {
+    font-size: 13px;
+    color: var(--ent-text-secondary);
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   STATISTIQUES
+   ========================================================================== */
+
+.ent-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.ent-stat-card {
+    background: #fff;
+    border: 1px solid var(--ent-border);
+    border-radius: var(--ent-radius-md);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ent-stat-value {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.ent-stat-label {
+    font-size: 12px;
+    color: var(--ent-text-muted);
+    font-weight: 600;
+}
+
+.ent-stat-card--verifie .ent-stat-value { color: var(--ent-success); }
+.ent-stat-card--en_cours .ent-stat-value { color: var(--ent-warning); }
+.ent-stat-card--non_verifie .ent-stat-value { color: var(--ent-text-secondary); }
+
+/* ==========================================================================
+   TOOLBAR (recherche + filtre)
+   ========================================================================== */
+
+.ent-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.ent-search {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #f4f5f9;
+    border-radius: var(--ent-radius-pill);
+}
+
+.ent-search i {
+    color: var(--ent-text-muted);
+    font-size: 13px;
+}
+
+.ent-search input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    width: 100%;
+    color: var(--ent-text-primary);
+}
+
+.ent-filter-select {
+    padding: 10px 14px;
+    border-radius: var(--ent-radius-pill);
+    border: 1px solid var(--ent-border);
+    background: #fff;
+    font-size: 13px;
+    color: var(--ent-text-primary);
+    cursor: pointer;
+    outline: none;
+}
+
+/* ==========================================================================
+   TABLEAU
+   ========================================================================== */
+
+.ent-table-wrap {
+    background: #fff;
+    border: 1px solid var(--ent-border);
+    border-radius: var(--ent-radius-md);
+    overflow: visible;
+    position: relative;
+}
+
+.ent-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ent-table thead th {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ent-text-muted);
+    font-weight: 700;
+    border-bottom: 1px solid var(--ent-border);
+}
+
+.ent-th-actions {
+    text-align: right !important;
+    width: 70px;
+}
+
+.ent-table tbody tr {
+    border-bottom: 1px solid var(--ent-border);
+}
+
+.ent-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.ent-table tbody td {
+    padding: 12px 16px;
+    vertical-align: middle;
+}
+
+.ent-cell-entreprise {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ent-logo-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.ent-logo-fallback {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ent-primary-soft);
+    color: var(--ent-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+.ent-nom {
+    font-weight: 700;
+}
+
+.ent-cell-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+}
+
+.ent-cell-contact-tel {
+    color: var(--ent-text-muted);
+}
+
+/* ==========================================================================
+   BADGES DE STATUT
+   ========================================================================== */
+
+.ent-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: var(--ent-radius-pill);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ent-badge--verifie {
+    background: var(--ent-success-soft);
+    color: var(--ent-success);
+}
+
+.ent-badge--en_cours {
+    background: var(--ent-warning-soft);
+    color: var(--ent-warning);
+}
+
+.ent-badge--non_verifie {
+    background: rgba(91, 100, 120, 0.1);
+    color: var(--ent-text-secondary);
+}
+
+.ent-badge--rejete {
+    background: var(--ent-danger-soft);
+    color: var(--ent-danger);
+}
+
+/* ==========================================================================
+   CELLULE ACTIONS (bouton ⋮)
+   ========================================================================== */
+
+.ent-actions-cell {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ent-menu-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--ent-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--ent-transition);
+}
+
+.ent-menu-btn:hover {
+    background: rgba(30, 41, 80, 0.06);
+    color: var(--ent-text-primary);
+}
+
+/* ==========================================================================
+   POPOVER D'ACTIONS
+   ========================================================================== */
+
+.ent-popover {
+    position: fixed;
+    z-index: 5000;
+    background: #fff;
+    border-radius: var(--ent-radius-md);
+    box-shadow: var(--ent-shadow);
+    padding: 6px;
+    min-width: 190px;
+    border: 1px solid var(--ent-border);
+}
+
+.ent-popover-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ent-text-primary);
+    cursor: pointer;
+    border-radius: var(--ent-radius-sm);
+    transition: background var(--ent-transition);
+}
+
+.ent-popover-item i {
+    width: 14px;
+    text-align: center;
+    color: var(--ent-text-muted);
+}
+
+.ent-popover-item:hover {
+    background: #f4f5f9;
+}
+
+.ent-popover-item.danger {
+    color: var(--ent-danger);
+}
+
+.ent-popover-item.danger i {
+    color: var(--ent-danger);
+}
+
+.ent-popover-item.danger:hover {
+    background: var(--ent-danger-soft);
+}
+
+/* ==========================================================================
+   ÉTATS VIDE / ERREUR / CHARGEMENT
+   ========================================================================== */
+
+.ent-empty-state,
+.ent-error-state {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 50px 20px;
+    color: var(--ent-text-muted);
+    text-align: center;
+}
+
+.ent-empty-state i,
+.ent-error-state i {
+    font-size: 30px;
+    opacity: 0.35;
+}
+
+.ent-link-btn {
+    background: none;
+    border: none;
+    color: var(--ent-primary);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.ent-loading {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.ent-spinner {
+    width: 26px;
+    height: 26px;
+    border: 3px solid var(--ent-primary-soft);
+    border-top-color: var(--ent-primary);
+    border-radius: 50%;
+    animation: entSpin 0.7s linear infinite;
+}
+
+@keyframes entSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   MODAL DÉTAILS
+   ========================================================================== */
+
+.ent-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 35, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 6000;
+    padding: 20px;
+}
+
+.ent-modal-overlay.is-open {
+    display: flex;
+}
+
+.ent-modal {
+    background: #fff;
+    border-radius: var(--ent-radius-lg);
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--ent-shadow);
+}
+
+.ent-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--ent-border);
+    flex-shrink: 0;
+}
+
+.ent-modal-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ent-icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #f4f5f9;
+    color: var(--ent-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.ent-icon-btn:hover {
+    background: rgba(30, 41, 80, 0.1);
+}
+
+.ent-modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+.ent-modal-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.ent-modal-top .ent-logo-thumb,
+.ent-modal-top .ent-logo-fallback {
+    width: 54px;
+    height: 54px;
+    font-size: 18px;
+}
+
+.ent-modal-top h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.ent-modal-secteur {
+    font-size: 12.5px;
+    color: var(--ent-text-muted);
+    margin-bottom: 6px;
+}
+
+.ent-modal-grid {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    row-gap: 10px;
+    column-gap: 10px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.ent-modal-grid dt {
+    color: var(--ent-text-muted);
+    font-weight: 600;
+}
+
+.ent-modal-grid dd {
+    color: var(--ent-text-primary);
+    word-break: break-word;
+}
+
+.ent-modal-description h4 {
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--ent-text-muted);
+    margin-bottom: 6px;
+}
+
+.ent-modal-description p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ent-text-secondary);
+    white-space: pre-line;
+}
+
+.ent-modal-error {
+    text-align: center;
+    color: var(--ent-danger);
+    padding: 20px 0;
+}
+
+.ent-modal-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--ent-border);
+    display: flex;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   BOUTONS COMMUNS
+   ========================================================================== */
+
+.ent-btn {
+    padding: 9px 18px;
+    border-radius: var(--ent-radius-pill);
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--ent-transition);
+}
+
+.ent-btn--primary {
+    background: var(--ent-primary);
+    color: #fff;
+}
+
+.ent-btn--primary:hover {
+    filter: brightness(1.08);
+}
+
+.ent-btn--secondary {
+    background: #f4f5f9;
+    color: var(--ent-text-primary);
+}
+
+.ent-btn--secondary:hover {
+    background: rgba(30, 41, 80, 0.1);
+}
+
+/* ==========================================================================
+   CONFIRMATION
+   ========================================================================== */
+
+.ent-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 35, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 6500;
+    padding: 20px;
+}
+
+.ent-confirm-overlay.is-open {
+    display: flex;
+}
+
+.ent-confirm {
+    background: #fff;
+    border-radius: var(--ent-radius-lg);
+    width: 100%;
+    max-width: 380px;
+    padding: 22px;
+    box-shadow: var(--ent-shadow);
+}
+
+.ent-confirm h3 {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.ent-confirm p {
+    font-size: 13px;
+    color: var(--ent-text-secondary);
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.ent-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ==========================================================================
+   TOASTS
+   ========================================================================== */
+
+.ent-toast-stack {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 7000;
+}
+
+.ent-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: var(--ent-radius-md);
+    background: #fff;
+    box-shadow: var(--ent-shadow);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all var(--ent-transition);
+    max-width: 320px;
+}
+
+.ent-toast.is-open {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ent-toast--success i { color: var(--ent-success); }
+.ent-toast--error i { color: var(--ent-danger); }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .ent-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .ent-toolbar {
+        flex-direction: column;
+    }
+
+    .ent-table-wrap {
+        overflow-x: auto;
+    }
+
+    .ent-table {
+        min-width: 720px;
+    }
+
+    .ent-modal {
+        max-height: 92vh;
+    }
+
+    .ent-modal-grid {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+    }
+
+    .ent-modal-grid dt {
+        margin-top: 6px;
+    }
+}

@@ -1,0 +1,1445 @@
+/* ==========================================================================
+   DÉTAIL CANDIDATURE — PAGE PLEIN ÉCRAN
+   ========================================================================== */
+
+/* ==========================================================================
+   1. PAGE PRINCIPALE
+   ========================================================================== */
+
+.ca-detail-page {
+    --detail-primary: #2563eb;
+    --detail-primary-dark: #1d4ed8;
+    --detail-primary-soft: #eff6ff;
+
+    --detail-success: #16a34a;
+    --detail-success-soft: #f0fdf4;
+
+    --detail-danger: #dc2626;
+    --detail-danger-soft: #fef2f2;
+
+    --detail-warning: #d97706;
+    --detail-warning-soft: #fffbeb;
+
+    --detail-purple: #7c3aed;
+    --detail-purple-soft: #f5f3ff;
+
+    --detail-text: #172033;
+    --detail-text-secondary: #64748b;
+    --detail-text-light: #94a3b8;
+
+    --detail-border: #e2e8f0;
+    --detail-border-light: #edf1f5;
+
+    --detail-bg: #f8fafc;
+    --detail-white: #ffffff;
+
+    --detail-radius-sm: 8px;
+    --detail-radius-md: 12px;
+    --detail-radius-lg: 16px;
+
+    --detail-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --detail-shadow-md: 0 8px 25px rgba(15, 23, 42, 0.08);
+
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+
+    background: var(--detail-bg);
+    color: var(--detail-text);
+
+    box-sizing: border-box;
+}
+
+.ca-detail-page *,
+.ca-detail-page *::before,
+.ca-detail-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   2. CONTENEUR PRINCIPAL
+   ========================================================================== */
+
+.ca-detail-content {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==========================================================================
+   3. CHARGEMENT
+   ========================================================================== */
+
+.ca-detail-loading {
+    width: 100%;
+    min-height: 500px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    background: var(--detail-white);
+    color: var(--detail-text-secondary);
+
+    font-size: 15px;
+}
+
+
+/* ==========================================================================
+   4. EN-TÊTE
+   ========================================================================== */
+
+.ca-detail-header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 20px 28px;
+
+    background: var(--detail-white);
+    border-bottom: 1px solid var(--detail-border-light);
+}
+
+.ca-detail-header-left {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ca-detail-header-info {
+    min-width: 0;
+}
+
+.ca-detail-title {
+    margin: 0;
+
+    color: var(--detail-text);
+
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.ca-detail-subtitle {
+    margin: 5px 0 0;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 14px;
+}
+
+
+/* ==========================================================================
+   5. BOUTON RETOUR
+   ========================================================================== */
+
+.ca-detail-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+    padding: 9px 14px;
+
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-sm);
+
+    background: var(--detail-white);
+    color: var(--detail-text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ca-detail-back:hover {
+    background: var(--detail-primary-soft);
+    border-color: #bfdbfe;
+    color: var(--detail-primary);
+}
+
+.ca-detail-back:active {
+    transform: translateY(1px);
+}
+
+
+/* ==========================================================================
+   6. ENTREPRISE / POSTE
+   ========================================================================== */
+
+.ca-detail-company {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.ca-detail-company-logo {
+    width: 52px;
+    height: 52px;
+
+    flex: 0 0 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border: 1px solid var(--detail-border);
+    border-radius: 12px;
+
+    background: var(--detail-white);
+}
+
+.ca-detail-company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ca-detail-company-logo-placeholder {
+    color: var(--detail-text-light);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.ca-detail-company-info {
+    min-width: 0;
+}
+
+.ca-detail-company-name {
+    margin: 0;
+
+    color: var(--detail-text);
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ca-detail-company-meta {
+    margin-top: 4px;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 13px;
+}
+
+
+/* ==========================================================================
+   7. ACTIONS
+   ========================================================================== */
+
+.ca-detail-actions {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 14px 28px;
+
+    background: var(--detail-white);
+    border-bottom: 1px solid var(--detail-border-light);
+}
+
+
+/* ==========================================================================
+   8. BOUTONS
+   ========================================================================== */
+
+.ca-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+
+    padding: 9px 15px;
+
+    border: 1px solid transparent;
+    border-radius: var(--detail-radius-sm);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ca-btn:active {
+    transform: translateY(1px);
+}
+
+.ca-btn-primary {
+    background: var(--detail-primary);
+    color: #ffffff;
+}
+
+.ca-btn-primary:hover {
+    background: var(--detail-primary-dark);
+}
+
+.ca-btn-secondary {
+    background: var(--detail-white);
+    border-color: var(--detail-border);
+    color: var(--detail-text);
+}
+
+.ca-btn-secondary:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.ca-btn-danger {
+    background: var(--detail-danger);
+    color: #ffffff;
+}
+
+.ca-btn-danger:hover {
+    background: #b91c1c;
+}
+
+.ca-btn-danger-outline {
+    background: var(--detail-white);
+    border-color: #fecaca;
+    color: var(--detail-danger);
+}
+
+.ca-btn-danger-outline:hover {
+    background: var(--detail-danger-soft);
+    border-color: #fca5a5;
+}
+
+.ca-btn-full {
+    width: 100%;
+}
+
+
+/* ==========================================================================
+   9. GRILLE PRINCIPALE
+   ========================================================================== */
+
+.ca-detail-grid {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+
+    padding: 24px 28px 40px;
+}
+
+.ca-detail-main {
+    min-width: 0;
+}
+
+.ca-detail-sidebar {
+    min-width: 0;
+}
+
+
+/* ==========================================================================
+   10. SECTIONS
+   ========================================================================== */
+
+.ca-detail-section {
+    width: 100%;
+
+    margin-bottom: 20px;
+    padding: 22px;
+
+    background: var(--detail-white);
+    border: 1px solid var(--detail-border-light);
+    border-radius: var(--detail-radius-lg);
+
+    box-shadow: var(--detail-shadow-sm);
+}
+
+.ca-detail-section:last-child {
+    margin-bottom: 0;
+}
+
+.ca-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0 0 18px;
+
+    color: var(--detail-text);
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ca-section-title::before {
+    content: "";
+
+    width: 4px;
+    height: 20px;
+
+    flex: 0 0 4px;
+
+    border-radius: 4px;
+
+    background: var(--detail-primary);
+}
+
+
+/* ==========================================================================
+   11. INFORMATIONS CANDIDATURE
+   ========================================================================== */
+
+.ca-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ca-info-item {
+    min-width: 0;
+
+    padding: 14px;
+
+    border: 1px solid var(--detail-border-light);
+    border-radius: var(--detail-radius-md);
+
+    background: #fafbfc;
+}
+
+.ca-info-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ca-info-value {
+    color: var(--detail-text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================================
+   12. STATUT
+   ========================================================================== */
+
+.ca-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+
+    padding: 6px 11px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.ca-status-en-attente,
+.ca-status-consultee,
+.ca-status-en-etude {
+    background: var(--detail-warning-soft);
+    color: var(--detail-warning);
+}
+
+.ca-status-preselection,
+.ca-status-entretien,
+.ca-status-test-technique,
+.ca-status-negociation {
+    background: var(--detail-primary-soft);
+    color: var(--detail-primary);
+}
+
+.ca-status-acceptee {
+    background: var(--detail-success-soft);
+    color: var(--detail-success);
+}
+
+.ca-status-refusee,
+.ca-status-retiree {
+    background: var(--detail-danger-soft);
+    color: var(--detail-danger);
+}
+
+
+/* ==========================================================================
+   13. LETTRE DE MOTIVATION
+   ========================================================================== */
+
+.ca-motivation {
+    padding: 18px;
+
+    border: 1px solid var(--detail-border-light);
+    border-radius: var(--detail-radius-md);
+
+    background: #fafbfc;
+
+    color: var(--detail-text);
+
+    font-size: 14px;
+    line-height: 1.75;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================================
+   14. TIMELINE
+   ========================================================================== */
+
+.ca-timeline {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+}
+
+.ca-timeline-item {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 12px;
+
+    min-height: 72px;
+}
+
+.ca-timeline-item::before {
+    content: "";
+
+    position: absolute;
+
+    left: 15px;
+    top: 30px;
+    bottom: -10px;
+
+    width: 2px;
+
+    background: var(--detail-border);
+}
+
+.ca-timeline-item:last-child::before {
+    display: none;
+}
+
+.ca-timeline-dot {
+    position: relative;
+    z-index: 1;
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 3px solid var(--detail-white);
+    border-radius: 50%;
+
+    background: #cbd5e1;
+
+    box-shadow: 0 0 0 1px var(--detail-border);
+}
+
+.ca-timeline-item.active .ca-timeline-dot,
+.ca-timeline-item.current .ca-timeline-dot {
+    background: var(--detail-primary);
+    box-shadow: 0 0 0 1px var(--detail-primary);
+}
+
+.ca-timeline-item.completed .ca-timeline-dot {
+    background: var(--detail-success);
+    box-shadow: 0 0 0 1px var(--detail-success);
+}
+
+.ca-timeline-content {
+    padding-bottom: 20px;
+}
+
+.ca-timeline-title {
+    margin: 4px 0 3px;
+
+    color: var(--detail-text);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ca-timeline-date {
+    color: var(--detail-text-secondary);
+
+    font-size: 12px;
+}
+
+.ca-timeline-comment {
+    margin-top: 8px;
+
+    padding: 10px 12px;
+
+    border-left: 3px solid var(--detail-primary);
+
+    background: var(--detail-primary-soft);
+    color: var(--detail-text-secondary);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   15. COMPÉTENCES
+   ========================================================================== */
+
+.ca-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ca-skill {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 7px 11px;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+
+    background: var(--detail-primary-soft);
+    color: var(--detail-primary);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ca-skill.matched {
+    border-color: #bbf7d0;
+    background: var(--detail-success-soft);
+    color: var(--detail-success);
+}
+
+
+/* ==========================================================================
+   16. DOCUMENTS
+   ========================================================================== */
+
+.ca-documents {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ca-document {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 13px 14px;
+
+    border: 1px solid var(--detail-border-light);
+    border-radius: var(--detail-radius-md);
+
+    background: #fafbfc;
+}
+
+.ca-document-icon {
+    width: 40px;
+    height: 40px;
+
+    flex: 0 0 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: var(--detail-primary-soft);
+    color: var(--detail-primary);
+
+    font-size: 17px;
+}
+
+.ca-document-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.ca-document-name {
+    margin: 0;
+
+    color: var(--detail-text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ca-document-meta {
+    margin-top: 3px;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 12px;
+}
+
+.ca-document-action {
+    flex: 0 0 auto;
+}
+
+
+/* ==========================================================================
+   17. DOCUMENTS REQUIS
+   ========================================================================== */
+
+.ca-required-documents {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ca-required-document {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 11px 12px;
+
+    border: 1px solid var(--detail-border-light);
+    border-radius: var(--detail-radius-sm);
+
+    background: #fafbfc;
+}
+
+.ca-required-document-name {
+    min-width: 0;
+
+    color: var(--detail-text);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ca-required-document-status {
+    flex: 0 0 auto;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ca-required-document-status.complete {
+    color: var(--detail-success);
+}
+
+.ca-required-document-status.missing {
+    color: var(--detail-danger);
+}
+
+
+/* ==========================================================================
+   18. ÉTAPES FUTURES
+   ========================================================================== */
+
+.ca-future-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ca-future-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 12px;
+
+    border: 1px solid var(--detail-border-light);
+    border-radius: var(--detail-radius-md);
+
+    background: #fafbfc;
+}
+
+.ca-future-step-number {
+    width: 28px;
+    height: 28px;
+
+    flex: 0 0 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--detail-primary-soft);
+    color: var(--detail-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ca-future-step-content {
+    min-width: 0;
+}
+
+.ca-future-step-title {
+    margin: 0;
+
+    color: var(--detail-text);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ca-future-step-description {
+    margin-top: 4px;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   19. SIDEBAR
+   ========================================================================== */
+
+.ca-sidebar-card {
+    width: 100%;
+
+    margin-bottom: 20px;
+    padding: 20px;
+
+    background: var(--detail-white);
+    border: 1px solid var(--detail-border-light);
+    border-radius: var(--detail-radius-lg);
+
+    box-shadow: var(--detail-shadow-sm);
+}
+
+.ca-sidebar-card:last-child {
+    margin-bottom: 0;
+}
+
+.ca-sidebar-title {
+    margin: 0 0 15px;
+
+    color: var(--detail-text);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* ==========================================================================
+   20. ENTREPRISE SIDEBAR
+   ========================================================================== */
+
+.ca-company-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ca-company-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ca-company-card-logo {
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--detail-border);
+    border-radius: 10px;
+
+    background: var(--detail-white);
+}
+
+.ca-company-card-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ca-company-card-name {
+    min-width: 0;
+
+    color: var(--detail-text);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ca-company-card-sector {
+    margin-top: 3px;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 12px;
+}
+
+.ca-company-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding-top: 8px;
+
+    border-top: 1px solid var(--detail-border-light);
+}
+
+.ca-company-info-row {
+    display: flex;
+    gap: 8px;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 12px;
+}
+
+.ca-company-info-row strong {
+    color: var(--detail-text);
+}
+
+
+/* ==========================================================================
+   21. RECRUTEUR
+   ========================================================================== */
+
+.ca-recruiter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ca-recruiter-avatar {
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    background: var(--detail-primary-soft);
+    color: var(--detail-primary);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ca-recruiter-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ca-recruiter-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.ca-recruiter-name {
+    color: var(--detail-text);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ca-recruiter-role {
+    margin-top: 3px;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 12px;
+}
+
+
+/* ==========================================================================
+   22. SUGGESTIONS
+   ========================================================================== */
+
+.ca-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ca-suggestion {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid var(--detail-border-light);
+    border-radius: var(--detail-radius-md);
+
+    background: var(--detail-white);
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.ca-suggestion:hover {
+    border-color: #bfdbfe;
+    background: var(--detail-primary-soft);
+    transform: translateY(-1px);
+}
+
+.ca-suggestion-title {
+    margin: 0;
+
+    color: var(--detail-text);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ca-suggestion-company {
+    margin-top: 4px;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 12px;
+}
+
+.ca-suggestion-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-top: 8px;
+
+    color: var(--detail-text-light);
+
+    font-size: 11px;
+}
+
+
+/* ==========================================================================
+   23. ERREURS
+   ========================================================================== */
+
+.ca-error {
+    width: 100%;
+    min-height: 400px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    text-align: center;
+
+    background: var(--detail-white);
+}
+
+.ca-error-title {
+    margin: 0 0 8px;
+
+    color: var(--detail-danger);
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ca-error-message {
+    max-width: 600px;
+
+    color: var(--detail-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   24. ABSENCE DE DONNÉES
+   ========================================================================== */
+
+.ca-no-data {
+    padding: 25px;
+
+    border: 1px dashed var(--detail-border);
+    border-radius: var(--detail-radius-md);
+
+    background: #fafbfc;
+
+    color: var(--detail-text-secondary);
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================================================
+   25. FOCUS ACCESSIBLE
+   ========================================================================== */
+
+.ca-detail-page button:focus-visible,
+.ca-detail-page a:focus-visible,
+.ca-detail-page [tabindex]:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.25);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   26. RESPONSIVE — TABLETTE
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+
+    .ca-detail-grid {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 18px;
+
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .ca-detail-header {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .ca-detail-actions {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+}
+
+
+/* ==========================================================================
+   27. RESPONSIVE — MOBILE
+   ========================================================================== */
+
+@media (max-width: 800px) {
+
+    .ca-detail-header {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 16px;
+    }
+
+    .ca-detail-header-left {
+        align-items: flex-start;
+    }
+
+    .ca-detail-actions {
+        justify-content: flex-start;
+
+        padding: 12px 16px;
+    }
+
+    .ca-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 16px;
+    }
+
+    .ca-detail-sidebar {
+        order: 2;
+    }
+
+    .ca-detail-main {
+        order: 1;
+    }
+
+    .ca-detail-section {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .ca-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================================================
+   28. PETITS ÉCRANS
+   ========================================================================== */
+
+@media (max-width: 520px) {
+
+    .ca-detail-header {
+        padding: 14px;
+    }
+
+    .ca-detail-title {
+        font-size: 19px;
+    }
+
+    .ca-detail-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 10px 14px;
+    }
+
+    .ca-detail-actions .ca-btn,
+    .ca-detail-actions .ca-detail-back {
+        width: 100%;
+    }
+
+    .ca-detail-grid {
+        padding: 12px;
+    }
+
+    .ca-detail-section {
+        padding: 15px;
+    }
+
+    .ca-detail-company {
+        align-items: flex-start;
+    }
+
+    .ca-detail-company-logo {
+        width: 44px;
+        height: 44px;
+
+        flex-basis: 44px;
+    }
+
+    .ca-document {
+        align-items: flex-start;
+    }
+
+    .ca-document-action {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .ca-document {
+        flex-wrap: wrap;
+    }
+
+    .ca-document-info {
+        width: calc(100% - 54px);
+    }
+
+}
+
+
+/* ==========================================================================
+   29. ANIMATION LÉGÈRE
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .ca-detail-section,
+    .ca-sidebar-card {
+        animation: detailFadeIn 0.25s ease both;
+    }
+
+    @keyframes detailFadeIn {
+
+        from {
+            opacity: 0;
+            transform: translateY(4px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    }
+
+}
+/* ==========================================================================
+   30. TOAST
+   ========================================================================== */
+
+.ca-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+
+    width: min(380px, calc(100vw - 32px));
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 15px 16px;
+
+    background: var(--detail-white);
+    border: 1px solid var(--detail-border);
+    border-radius: var(--detail-radius-md);
+
+    box-shadow: var(--detail-shadow-md);
+
+    color: var(--detail-text);
+}
+
+.ca-toast[hidden] {
+    display: none;
+}
+
+.ca-toast.success {
+    border-left: 4px solid var(--detail-success);
+}
+
+.ca-toast.error {
+    border-left: 4px solid var(--detail-danger);
+}
+
+.ca-toast.warning {
+    border-left: 4px solid var(--detail-warning);
+}
+
+.ca-toast.info {
+    border-left: 4px solid var(--detail-primary);
+}
+
+.ca-toast-icon {
+    width: 32px;
+    height: 32px;
+
+    flex: 0 0 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--detail-primary-soft);
+    color: var(--detail-primary);
+
+    font-size: 16px;
+}
+
+.ca-toast.error .ca-toast-icon {
+    background: var(--detail-danger-soft);
+    color: var(--detail-danger);
+}
+
+.ca-toast.warning .ca-toast-icon {
+    background: var(--detail-warning-soft);
+    color: var(--detail-warning);
+}
+
+.ca-toast.success .ca-toast-icon {
+    background: var(--detail-success-soft);
+    color: var(--detail-success);
+}
+
+.ca-toast-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ca-toast-content strong {
+    color: var(--detail-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ca-toast-content span {
+    color: var(--detail-text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+
+    .ca-toast {
+        right: 16px;
+        bottom: 16px;
+
+        width: calc(100vw - 32px);
+    }
+}
+
+/* ==========================================================================
+   FIN
+   ========================================================================== */

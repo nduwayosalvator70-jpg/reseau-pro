@@ -1,0 +1,823 @@
+/* ==========================================================================
+   CONNEXIONS.CSS — Module réseau premium
+   ========================================================================== */
+
+.cx-page {
+    --cx-blue: #3b5bfd;
+    --cx-blue-soft: rgba(59, 91, 253, 0.12);
+    --cx-orange: #f59e0b;
+    --cx-orange-soft: rgba(245, 158, 11, 0.12);
+    --cx-green: #16a34a;
+    --cx-green-soft: rgba(22, 163, 74, 0.12);
+    --cx-purple: #7c5cfc;
+    --cx-purple-soft: rgba(124, 92, 252, 0.12);
+    --cx-danger: #dc2626;
+
+    --cx-text-primary: #1a2340;
+    --cx-text-secondary: #5b6478;
+    --cx-text-muted: #8891a3;
+
+    --cx-radius-lg: 18px;
+    --cx-radius-md: 12px;
+    --cx-radius-sm: 8px;
+    --cx-radius-pill: 999px;
+
+    --cx-shadow-soft: 0 4px 20px rgba(30, 41, 80, 0.06);
+    --cx-shadow-medium: 0 10px 30px rgba(30, 41, 80, 0.12);
+
+    --cx-transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 26px 20px 80px;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    color: var(--cx-text-primary);
+    box-sizing: border-box;
+    position: relative;
+}
+
+.cx-page, .cx-page * { box-sizing: border-box; }
+
+/* ==========================================================================
+   STATS
+   ========================================================================== */
+
+.cx-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.cx-stat-card {
+    position: relative;
+    background: #fff;
+    border-radius: var(--cx-radius-lg);
+    box-shadow: var(--cx-shadow-soft);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform var(--cx-transition), box-shadow var(--cx-transition);
+}
+
+.cx-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--cx-shadow-medium);
+}
+
+.cx-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--cx-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.cx-stat-card--blue .cx-stat-icon { background: linear-gradient(135deg, var(--cx-blue), #5b7bfd); }
+.cx-stat-card--orange .cx-stat-icon { background: linear-gradient(135deg, var(--cx-orange), #fbbf24); }
+.cx-stat-card--green .cx-stat-icon { background: linear-gradient(135deg, var(--cx-green), #22c55e); }
+.cx-stat-card--purple .cx-stat-icon { background: linear-gradient(135deg, var(--cx-purple), #9c7ffd); }
+
+.cx-stat-info h3 {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.cx-stat-info p {
+    font-size: 12px;
+    color: var(--cx-text-muted);
+    margin-top: 2px;
+}
+
+.cx-stat-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--cx-danger);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    border-radius: var(--cx-radius-pill);
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+}
+
+/* ==========================================================================
+   RECHERCHE
+   ========================================================================== */
+
+.cx-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border-radius: var(--cx-radius-pill);
+    padding: 12px 20px;
+    box-shadow: var(--cx-shadow-soft);
+    margin-bottom: 20px;
+}
+
+.cx-search-bar i { color: var(--cx-text-muted); }
+
+.cx-search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 13.5px;
+    color: var(--cx-text-primary);
+}
+
+/* ==========================================================================
+   ONGLETS
+   ========================================================================== */
+
+.cx-tabs {
+    display: flex;
+    gap: 6px;
+    background: #fff;
+    padding: 6px;
+    border-radius: var(--cx-radius-pill);
+    box-shadow: var(--cx-shadow-soft);
+    margin-bottom: 24px;
+    width: fit-content;
+}
+
+.cx-tab {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    border-radius: var(--cx-radius-pill);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cx-text-secondary);
+    cursor: pointer;
+    transition: all var(--cx-transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cx-tab.active {
+    background: linear-gradient(135deg, var(--cx-blue), var(--cx-purple));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(59, 91, 253, 0.28);
+}
+
+.cx-tab-badge {
+    background: var(--cx-danger);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    height: 18px;
+    border-radius: var(--cx-radius-pill);
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+}
+
+/* ==========================================================================
+   CONTENU ONGLETS
+   ========================================================================== */
+
+.cx-tab-content {
+    display: none;
+    animation: cxFadeIn 0.3s ease both;
+}
+
+.cx-tab-content.active { display: block; }
+
+@keyframes cxFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cx-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+/* ==========================================================================
+   ✅ FEATURE B — ANIMATION CASCADE
+   ========================================================================== */
+
+.cx-cascade {
+    animation: cxCascadeIn 0.45s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+@keyframes cxCascadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cx-cascade { animation: none; }
+    .cx-card:hover .cx-card-photo { transform: none; }
+}
+
+/* ==========================================================================
+   CARTES
+   ========================================================================== */
+
+.cx-card {
+    background: #fff;
+    border-radius: var(--cx-radius-lg);
+    box-shadow: var(--cx-shadow-soft);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: all var(--cx-transition);
+    position: relative;
+}
+
+.cx-card:hover {
+    box-shadow: var(--cx-shadow-medium);
+    transform: translateY(-3px);
+}
+
+.cx-card--sliding-out {
+    animation: cxSlideOut 0.35s ease forwards;
+}
+
+@keyframes cxSlideOut {
+    to { opacity: 0; transform: translateX(30px) scale(0.95); height: 0; margin: 0; padding: 0; }
+}
+
+.cx-card-photo-wrap {
+    width: 100%;
+    height: 140px;
+    overflow: hidden;
+    background: #f4f5f9;
+}
+
+.cx-card-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.cx-card:hover .cx-card-photo { transform: scale(1.06); }
+
+.cx-card-photo--round {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    margin: 20px auto 6px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(30, 41, 80, 0.08);
+}
+
+.cx-card-body {
+    padding: 14px 16px 6px;
+}
+
+.cx-card-body--center { text-align: center; }
+
+.cx-card-body h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.cx-card-title {
+    font-size: 12px;
+    color: var(--cx-text-secondary);
+    margin-bottom: 4px;
+}
+
+.cx-card-location {
+    font-size: 11.5px;
+    color: var(--cx-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cx-card-body--center .cx-card-location { justify-content: center; }
+
+.cx-card-mutual {
+    font-size: 11px;
+    color: var(--cx-blue);
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cx-card-body--center .cx-card-mutual { justify-content: center; }
+
+/* ==========================================================================
+   ✅ FEATURE A — MESSAGE D'INVITATION
+   ========================================================================== */
+
+.cx-card-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 9px 11px;
+    background: var(--cx-blue-soft);
+    border-left: 3px solid var(--cx-blue);
+    border-radius: var(--cx-radius-sm);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--cx-text-primary);
+    animation: cxMessageIn 0.35s ease both;
+}
+
+.cx-card-message i {
+    color: var(--cx-blue);
+    font-size: 10px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+.cx-card-message span {
+    flex: 1;
+    min-width: 0;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    font-style: italic;
+}
+
+@keyframes cxMessageIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cx-card-actions {
+    padding: 12px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cx-card-actions--split { flex-direction: row; }
+
+/* ==========================================================================
+   BOUTONS
+   ========================================================================== */
+
+.cx-btn-add,
+.cx-btn-accept {
+    padding: 9px 14px;
+    border-radius: var(--cx-radius-sm);
+    border: none;
+    background: linear-gradient(135deg, var(--cx-blue), var(--cx-purple));
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all var(--cx-transition);
+}
+
+.cx-btn-add:hover, .cx-btn-accept:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(59, 91, 253, 0.3);
+}
+
+.cx-btn-sent {
+    padding: 9px 14px;
+    border-radius: var(--cx-radius-sm);
+    border: 1px solid var(--cx-green);
+    background: var(--cx-green-soft);
+    color: var(--cx-green);
+    font-size: 12.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.cx-btn-cancel-request,
+.cx-btn-reject,
+.cx-btn-light {
+    padding: 9px 14px;
+    border-radius: var(--cx-radius-sm);
+    border: 1px solid rgba(30, 41, 80, 0.12);
+    background: #fff;
+    color: var(--cx-text-secondary);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 1;
+    transition: all var(--cx-transition);
+}
+
+.cx-btn-cancel-request:hover, .cx-btn-reject:hover, .cx-btn-light:hover {
+    background: #f4f5f9;
+}
+
+.cx-btn-accept { flex: 1; }
+
+.cx-btn-message, .cx-btn-profile {
+    padding: 8px 10px;
+    border-radius: var(--cx-radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--cx-transition);
+    flex: 1;
+}
+
+.cx-btn-message {
+    border: none;
+    background: var(--cx-blue-soft);
+    color: var(--cx-blue);
+}
+
+.cx-btn-message:hover { background: var(--cx-blue); color: #fff; }
+
+.cx-btn-profile {
+    border: 1px solid rgba(30, 41, 80, 0.12);
+    background: #fff;
+    color: var(--cx-text-secondary);
+}
+
+.cx-btn-profile:hover { background: #f4f5f9; }
+
+.cx-card--network .cx-card-actions { flex-direction: row; }
+
+.cx-btn-danger {
+    padding: 10px 18px;
+    border-radius: var(--cx-radius-sm);
+    border: none;
+    background: var(--cx-danger);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   MENU CARTE RÉSEAU
+   ========================================================================== */
+
+.cx-card-menu-wrap {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+}
+
+.cx-card-menu-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--cx-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--cx-shadow-soft);
+    transition: all var(--cx-transition);
+}
+
+.cx-card-menu-btn:hover { background: #fff; transform: scale(1.05); }
+
+.cx-glass-menu {
+    position: fixed;
+    z-index: 4000;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--cx-radius-md);
+    box-shadow: var(--cx-shadow-medium);
+    padding: 6px;
+    min-width: 190px;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: all var(--cx-transition);
+}
+
+.cx-glass-menu.is-open {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cx-glass-menu button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 12.5px;
+    color: var(--cx-text-primary);
+    cursor: pointer;
+    border-radius: var(--cx-radius-sm);
+    transition: background var(--cx-transition);
+}
+
+.cx-glass-menu button:hover { background: rgba(59, 91, 253, 0.08); }
+.cx-glass-menu button.danger { color: var(--cx-danger); }
+.cx-glass-menu button.danger:hover { background: rgba(220, 38, 38, 0.08); }
+
+/* ==========================================================================
+   OVERLAY INVITATIONS
+   ========================================================================== */
+
+.cx-card-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    border-radius: var(--cx-radius-lg);
+}
+
+.cx-card-overlay.is-visible {
+    display: flex;
+    animation: cxOverlayIn 0.25s ease both;
+}
+
+@keyframes cxOverlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cx-card-overlay--success {
+    background: rgba(22, 163, 74, 0.92);
+    color: #fff;
+}
+
+.cx-card-overlay--neutral {
+    background: rgba(90, 100, 120, 0.92);
+    color: #fff;
+}
+
+.cx-overlay-content { text-align: center; }
+.cx-overlay-content i { font-size: 32px; margin-bottom: 8px; }
+.cx-overlay-content p { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+
+.cx-overlay-progress {
+    width: 100px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--cx-radius-pill);
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.cx-overlay-progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: #fff;
+}
+
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+
+.cx-empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 60px 20px;
+    color: var(--cx-text-muted);
+}
+
+.cx-empty-state i { font-size: 44px; opacity: 0.25; }
+.cx-empty-state p { font-size: 13.5px; }
+
+/* ==========================================================================
+   SKELETON
+   ========================================================================== */
+
+.cx-skeleton-card {
+    background: #fff;
+    border-radius: var(--cx-radius-lg);
+    box-shadow: var(--cx-shadow-soft);
+    padding: 14px;
+    overflow: hidden;
+}
+
+.cx-skeleton-photo {
+    width: 100%;
+    height: 140px;
+    border-radius: var(--cx-radius-md);
+    background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+    background-size: 200% 100%;
+    animation: cxShimmer 1.4s infinite;
+    margin-bottom: 12px;
+}
+
+.cx-skeleton-line {
+    height: 10px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+    background-size: 200% 100%;
+    animation: cxShimmer 1.4s infinite;
+    margin-bottom: 8px;
+}
+
+.cx-skeleton-line.short { width: 60%; }
+
+@keyframes cxShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   MODAL
+   ========================================================================== */
+
+.cx-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 18, 32, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 6000;
+    align-items: center;
+    justify-content: center;
+}
+
+.cx-modal.is-open {
+    display: flex;
+    animation: cxFadeIn 0.2s ease both;
+}
+
+.cx-modal-content {
+    background: #fff;
+    border-radius: var(--cx-radius-lg);
+    padding: 32px;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--cx-shadow-medium);
+    animation: cxModalIn 0.22s ease both;
+}
+
+@keyframes cxModalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cx-modal-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--cx-danger);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 14px;
+}
+
+.cx-modal-content h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.cx-modal-content p { font-size: 13px; color: var(--cx-text-secondary); margin-bottom: 20px; }
+.cx-modal-actions { display: flex; gap: 10px; }
+.cx-modal-actions button { flex: 1; }
+
+/* ==========================================================================
+   TOASTS
+   ========================================================================== */
+
+.cx-toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 7000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cx-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #fff;
+    border-radius: var(--cx-radius-md);
+    box-shadow: var(--cx-shadow-medium);
+    padding: 14px 16px;
+    width: 340px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all var(--cx-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ✅ FEATURE C — Toast avec action (bouton Annuler) */
+.cx-toast--has-action {
+    width: 360px;
+    padding-right: 60px;
+}
+
+.cx-toast.is-open { opacity: 1; transform: translateX(0); }
+
+.cx-toast--success i { color: var(--cx-green); }
+.cx-toast--error i { color: var(--cx-danger); }
+.cx-toast--info i { color: var(--cx-blue); }
+
+.cx-toast > i { font-size: 18px; margin-top: 2px; flex-shrink: 0; }
+
+.cx-toast-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.cx-toast-body strong { font-size: 13px; }
+.cx-toast-body span { font-size: 11.5px; color: var(--cx-text-muted); }
+
+/* ✅ FEATURE C — Bouton Annuler dans le toast */
+.cx-toast-action {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 7px 12px;
+    border-radius: var(--cx-radius-sm);
+    border: 1px solid var(--cx-blue);
+    background: var(--cx-blue-soft);
+    color: var(--cx-blue);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all var(--cx-transition);
+    white-space: nowrap;
+    z-index: 2;
+}
+
+.cx-toast-action:hover {
+    background: var(--cx-blue);
+    color: #fff;
+    transform: translateY(-50%) scale(1.05);
+}
+
+.cx-toast-action:active {
+    transform: translateY(-50%) scale(0.97);
+}
+
+.cx-toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(30, 41, 80, 0.06);
+}
+
+.cx-toast-progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--cx-blue);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 1300px) {
+    .cx-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 1000px) {
+    .cx-stats { grid-template-columns: repeat(2, 1fr); }
+    .cx-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+    .cx-page { padding: 18px 14px 60px; }
+    .cx-stats { grid-template-columns: 1fr; }
+    .cx-grid { grid-template-columns: 1fr; }
+    .cx-tabs { width: 100%; overflow-x: auto; }
+    .cx-toast { width: calc(100vw - 48px); }
+    .cx-toast--has-action { width: calc(100vw - 48px); }
+    .cx-toast-container { left: 16px; right: 16px; }
+}

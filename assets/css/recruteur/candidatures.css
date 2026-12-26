@@ -1,0 +1,1271 @@
+/* ==========================================================================
+   CANDIDATURES.CSS
+   Module de gestion des candidatures — Recruteur
+   ========================================================================== */
+
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+.cr-page {
+    width: 100%;
+    max-width: 1300px;
+
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+
+    font-family: var(--font-body, 'Inter', sans-serif);
+    color: var(--ink, #1B2430);
+
+    box-sizing: border-box;
+}
+
+.cr-page,
+.cr-page * {
+    box-sizing: border-box;
+}
+
+.cr-page button,
+.cr-page input,
+.cr-page select,
+.cr-page textarea {
+    font-family: inherit;
+}
+
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.cr-header {
+    margin-bottom: 20px;
+}
+
+.cr-header-content h1,
+.cr-header h1 {
+    margin: 0;
+
+    font-family: var(--font-display, 'Sora', sans-serif);
+    font-size: 21px;
+    font-weight: 800;
+
+    color: var(--navy, #10233B);
+}
+
+.cr-header-content p,
+.cr-header p {
+    margin: 4px 0 0;
+
+    font-size: 13px;
+    color: var(--slate, #5B6472);
+}
+
+
+/* ==========================================================================
+   STATISTIQUES
+   ========================================================================== */
+
+.cr-stats {
+    display: grid;
+
+    grid-template-columns: repeat(5, 1fr);
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.cr-stat {
+    width: 100%;
+
+    border: 1px solid var(--line, #E4E1DA);
+    border-radius: 12px;
+
+    background: #fff;
+
+    padding: 14px;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cr-stat:hover {
+    border-color: var(--gold-dark, #C98A1F);
+
+    transform: translateY(-2px);
+}
+
+.cr-stat.active {
+    border-color: var(--gold-dark, #C98A1F);
+
+    background: #FDF9F0;
+
+    box-shadow:
+        0 4px 14px rgba(16, 35, 59, 0.06);
+}
+
+.cr-stat-value {
+    display: block;
+
+    font-family: var(--font-display, 'Sora', sans-serif);
+    font-size: 20px;
+    font-weight: 800;
+
+    color: var(--navy, #10233B);
+}
+
+.cr-stat-label {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 10.5px;
+
+    color: var(--slate, #5B6472);
+}
+
+
+/* ==========================================================================
+   TOOLBAR
+   ========================================================================== */
+
+.cr-toolbar {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+
+    flex-wrap: wrap;
+}
+
+
+/* ==========================================================================
+   RECHERCHE
+   ========================================================================== */
+
+.cr-search-bar {
+    flex: 1;
+
+    min-width: 220px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    background: #fff;
+
+    border: 1px solid var(--line, #E4E1DA);
+
+    border-radius: 999px;
+
+    padding: 10px 12px 10px 16px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cr-search-bar:focus-within {
+    border-color: var(--gold-dark, #C98A1F);
+
+    box-shadow:
+        0 0 0 3px rgba(201, 138, 31, 0.08);
+}
+
+.cr-search-bar > i {
+    flex-shrink: 0;
+
+    color: var(--slate, #5B6472);
+
+    font-size: 13px;
+}
+
+.cr-search-bar input {
+    flex: 1;
+
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-size: 13px;
+
+    color: var(--ink, #1B2430);
+}
+
+.cr-search-bar input::placeholder {
+    color: #9A9FA6;
+}
+
+.cr-search-clear {
+    width: 24px;
+    height: 24px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #F2EDE2;
+
+    color: var(--slate, #5B6472);
+
+    cursor: pointer;
+}
+
+.cr-search-clear:hover {
+    background: #E8E0D0;
+
+    color: var(--navy, #10233B);
+}
+
+
+/* ==========================================================================
+   SELECTS
+   ========================================================================== */
+
+.cr-select {
+    min-height: 39px;
+
+    border: 1px solid var(--line, #E4E1DA);
+
+    border-radius: 999px;
+
+    padding: 9px 16px;
+
+    font-size: 12.5px;
+
+    background: #fff;
+
+    color: var(--ink, #1B2430);
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cr-select:focus {
+    border-color: var(--gold-dark, #C98A1F);
+
+    box-shadow:
+        0 0 0 3px rgba(201, 138, 31, 0.08);
+}
+
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL
+   ========================================================================== */
+
+.cr-main {
+    width: 100%;
+
+    display: block;
+}
+
+.cr-col-list {
+    width: 100%;
+
+    min-width: 0;
+
+    background: #fff;
+
+    border: 1px solid var(--line, #E4E1DA);
+
+    border-radius: 14px;
+}
+
+/* overflow: hidden réservé au desktop/tablette (clip des coins arrondis),
+   jamais actif en dessous de 800px pour ne pas risquer de re-couper le scroll */
+@media (min-width: 801px) {
+    .cr-col-list {
+        overflow: hidden;
+    }
+}
+
+
+/* ==========================================================================
+   EN-TÊTE DE LA LISTE
+   ========================================================================== */
+
+.cr-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    border-bottom: 1px solid var(--line, #E4E1DA);
+
+    background: #fff;
+}
+
+.cr-list-title {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    font-family: var(--font-display, 'Sora', sans-serif);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    color: var(--navy, #10233B);
+}
+
+.cr-list-count {
+    min-width: 21px;
+    height: 21px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 6px;
+
+    border-radius: 999px;
+
+    background: #F2EDE2;
+
+    color: var(--gold-dark, #C98A1F);
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+
+/* ==========================================================================
+   GRILLE DES CANDIDATURES
+   ========================================================================== */
+
+.cr-list {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    padding: 12px;
+
+    background: #fff;
+}
+
+
+/* ==========================================================================
+   CARTE CANDIDATURE
+   ========================================================================== */
+
+.cr-candidature-row {
+    width: 100%;
+
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    border: 1px solid #EEEAE2;
+
+    border-radius: 11px;
+
+    background: #FAF9F6;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.cr-candidature-row:hover {
+    background: #fff;
+
+    border-color: #DCD5C8;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 15px rgba(16, 35, 59, 0.07);
+}
+
+.cr-candidature-row.active {
+    background: #FDF9F0;
+
+    border-color: var(--gold-dark, #C98A1F);
+
+    box-shadow:
+        0 3px 10px rgba(201, 138, 31, 0.08);
+}
+
+.cr-candidature-row:focus-visible {
+    outline: 2px solid var(--gold-dark, #C98A1F);
+
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   AVATAR CANDIDAT
+   ========================================================================== */
+
+.cr-candidate-avatar {
+    position: relative;
+
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            160deg,
+            var(--navy, #10233B) 45%,
+            var(--gold, #E4A83B) 100%
+        );
+}
+
+.cr-candidate-avatar img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+.cr-avatar-initials {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff;
+
+    font-family: var(--font-display, 'Sora', sans-serif);
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.cr-avatar-initials.large {
+    font-size: 16px;
+}
+
+
+/* ==========================================================================
+   CONTENU DE LA CARTE
+   ========================================================================== */
+
+.cr-candidate-main {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.cr-candidate-top {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.cr-candidate-name {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+    font-size: 12.5px;
+
+    font-weight: 800;
+
+    color: var(--navy, #10233B);
+}
+
+.cr-candidate-date {
+    flex-shrink: 0;
+
+    font-size: 9.5px;
+
+    color: #8A9098;
+}
+
+
+/* ==========================================================================
+   OFFRE ET POSTE
+   ========================================================================== */
+
+.cr-candidate-offer,
+.cr-candidate-post {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    min-width: 0;
+
+    margin-top: 4px;
+
+    font-size: 10.5px;
+
+    color: var(--slate, #5B6472);
+}
+
+.cr-candidate-offer i,
+.cr-candidate-post i {
+    flex-shrink: 0;
+
+    font-size: 9px;
+
+    color: #9B9FA5;
+}
+
+.cr-candidate-offer span,
+.cr-candidate-post span {
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+}
+
+.cr-candidate-post {
+    margin-top: 2px;
+
+    color: #7B818A;
+}
+
+
+/* ==========================================================================
+   BADGES STATUT
+   ========================================================================== */
+
+.cr-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 4px 9px;
+
+    border-radius: 999px;
+
+    font-size: 9.5px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+}
+
+.cr-status-pending {
+    background: #FFF5DD;
+
+    color: var(--gold-dark, #C98A1F);
+}
+
+.cr-status-info {
+    background: #EAF1F7;
+
+    color: #42627B;
+}
+
+.cr-status-warning {
+    background: #FFF5DD;
+
+    color: var(--gold-dark, #C98A1F);
+}
+
+.cr-status-success {
+    background: #E7F4EE;
+
+    color: var(--success, #1F7A5C);
+}
+
+.cr-status-danger {
+    background: #FBEDEC;
+
+    color: var(--danger, #C24C3F);
+}
+
+
+/* ==========================================================================
+   ÉTAT VIDE
+   ========================================================================== */
+
+.cr-list-empty,
+.cr-list-error {
+    grid-column: 1 / -1;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 55px 18px;
+
+    text-align: center;
+
+    color: var(--slate, #5B6472);
+}
+
+.cr-list-empty-icon,
+.cr-list-error-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 3px;
+
+    border-radius: 50%;
+
+    background: #F7F4EE;
+
+    color: #AAA49B;
+}
+
+.cr-list-error-icon {
+    background: #FBEDEC;
+
+    color: var(--danger, #C24C3F);
+}
+
+.cr-list-empty h3,
+.cr-list-error h3 {
+    margin: 0;
+
+    font-family: var(--font-display, 'Sora', sans-serif);
+
+    font-size: 12.5px;
+
+    color: var(--navy, #10233B);
+}
+
+.cr-list-empty p,
+.cr-list-error p {
+    max-width: 320px;
+
+    margin: 0;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   EMPTY INLINE
+   ========================================================================== */
+
+.cr-empty-inline {
+    padding: 15px;
+
+    border-radius: 9px;
+
+    background: #FAF9F6;
+
+    text-align: center;
+
+    font-size: 10px;
+
+    color: var(--slate, #5B6472);
+}
+
+
+/* ==========================================================================
+   SKELETON
+   ========================================================================== */
+
+.cr-skeleton-row {
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    border: 1px solid #EEEAE2;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #eeeae2 25%,
+            #f7f5f1 50%,
+            #eeeae2 75%
+        );
+
+    background-size: 200% 100%;
+
+    animation: crShimmer 1.4s infinite;
+}
+
+.cr-skeleton-avatar {
+    width: 46px;
+    height: 46px;
+
+    flex: 0 0 46px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.cr-skeleton-lines {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.cr-skeleton-lines span {
+    display: block;
+
+    height: 8px;
+
+    border-radius: 5px;
+
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.cr-skeleton-lines span:nth-child(1) {
+    width: 70%;
+}
+
+.cr-skeleton-lines span:nth-child(2) {
+    width: 50%;
+}
+
+.cr-skeleton-lines span:nth-child(3) {
+    width: 35%;
+}
+
+@keyframes crShimmer {
+
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+
+/* ==========================================================================
+   SPINNER
+   ========================================================================== */
+
+.cr-spinner {
+    width: 30px;
+    height: 30px;
+
+    border: 3px solid #F2EDE2;
+
+    border-top-color:
+        var(--gold-dark, #C98A1F);
+
+    border-radius: 50%;
+
+    animation:
+        crSpin 0.7s linear infinite;
+}
+
+@keyframes crSpin {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================================================
+   TOASTS
+   ========================================================================== */
+
+.cr-toast-container {
+    position: fixed;
+
+    bottom: 24px;
+    left: 24px;
+
+    z-index: 8000;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    pointer-events: none;
+}
+
+.cr-toast {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    width: 300px;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--line, #E4E1DA);
+
+    border-radius: 12px;
+
+    background: #fff;
+
+    box-shadow:
+        0 10px 30px rgba(16, 35, 59, 0.14);
+
+    opacity: 0;
+
+    transform: translateX(-20px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+.cr-toast.show {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+.cr-toast i {
+    flex-shrink: 0;
+
+    margin-top: 1px;
+}
+
+.cr-toast-success i {
+    color: var(--success, #1F7A5C);
+}
+
+.cr-toast-error i {
+    color: var(--danger, #C24C3F);
+}
+
+.cr-toast-info i {
+    color: var(--navy, #10233B);
+}
+
+.cr-toast span {
+    font-size: 11.5px;
+
+    line-height: 1.4;
+
+    color: var(--ink, #1B2430);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE — TABLETTE
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+
+    .cr-stats {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+    .cr-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==========================================================================
+   RESPONSIVE — PETIT ÉCRAN
+   ========================================================================== */
+
+@media (max-width: 800px) {
+
+    .cr-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   RESPONSIVE — MOBILE
+   ========================================================================== */
+
+@media (max-width: 600px) {
+
+    .cr-page {
+        padding: 18px 12px 45px;
+    }
+
+    .cr-header {
+        margin-bottom: 16px;
+    }
+
+    .cr-header h1 {
+        font-size: 19px;
+    }
+
+    .cr-header p {
+        font-size: 12px;
+    }
+
+    .cr-stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 8px;
+
+        margin-bottom: 14px;
+    }
+
+    .cr-stat {
+        padding: 11px;
+    }
+
+    .cr-stat-value {
+        font-size: 18px;
+    }
+
+    .cr-stat-label {
+        font-size: 10px;
+    }
+
+    .cr-toolbar {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 8px;
+
+        margin-bottom: 14px;
+    }
+
+    .cr-search-bar {
+        width: 100%;
+
+        min-width: 0;
+    }
+
+    .cr-select {
+        width: 100%;
+    }
+
+    .cr-col-list {
+        border-radius: 12px;
+    }
+
+    .cr-list {
+        padding: 8px;
+
+        gap: 8px;
+    }
+
+    .cr-candidature-row {
+        padding: 11px;
+    }
+
+    .cr-candidate-date {
+        display: none;
+    }
+
+    .cr-status-badge {
+        padding: 4px 7px;
+
+        font-size: 8.5px;
+    }
+}
+
+
+/* ==========================================================================
+   TRÈS PETIT ÉCRAN
+   ========================================================================== */
+
+@media (max-width: 420px) {
+
+    .cr-list {
+        padding: 7px;
+    }
+
+    .cr-candidature-row {
+        gap: 9px;
+
+        padding: 10px;
+    }
+
+    .cr-candidate-avatar {
+        width: 42px;
+        height: 42px;
+
+        flex-basis: 42px;
+    }
+
+    .cr-candidate-name {
+        font-size: 12px;
+    }
+
+    .cr-candidate-offer,
+    .cr-candidate-post {
+        font-size: 10px;
+    }
+
+    .cr-status-badge {
+        display: none;
+    }
+}
+
+
+/* ==========================================================================
+   ACCESSIBILITÉ
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cr-page *,
+    .cr-page *::before,
+    .cr-page *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ==========================================================================
+   SCROLL MOBILE - CANDIDATURES (bloc unique, consolidé)
+   ========================================================================== */
+@media (max-width: 800px) {
+
+    html {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    body {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+    }
+
+    .dashboard-main,
+    .main-content,
+    .cr-page,
+    .cr-main {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+
+    .cr-col-list,
+    .cr-list {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .cr-candidature-row {
+        min-height: 90px;
+        padding: 14px;
+    }
+}
+/* ==========================================================================
+   BANDEAU FILTRE ACTIF
+   ========================================================================== */
+
+.cr-filter-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 16px;
+    padding: 11px 16px;
+
+    background: linear-gradient(135deg, #FDF9F0 0%, #F8F3E8 100%);
+
+    border: 1px solid rgba(201, 138, 31, 0.30);
+    border-radius: 12px;
+
+    font-size: 12.5px;
+    color: var(--navy, #10233B);
+
+    animation: crFilterBannerIn 0.25s ease;
+}
+
+@keyframes crFilterBannerIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cr-filter-banner[hidden] {
+    display: none;
+}
+
+.cr-filter-icon {
+    width: 30px;
+    height: 30px;
+
+    flex: 0 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(201, 138, 31, 0.14);
+    color: var(--gold-dark, #C98A1F);
+
+    font-size: 12px;
+}
+
+.cr-filter-text {
+    flex: 1;
+
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.cr-filter-prefix {
+    color: var(--slate, #5B6472);
+}
+
+.cr-filter-text strong {
+    font-family: var(--font-display, 'Sora', sans-serif);
+    font-weight: 800;
+
+    color: var(--navy, #10233B);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cr-filter-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 7px 12px;
+
+    border: 1px solid rgba(201, 138, 31, 0.45);
+    border-radius: 999px;
+
+    background: #fff;
+    color: var(--navy, #10233B);
+
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+
+    white-space: nowrap;
+}
+
+.cr-filter-clear:hover {
+    background: var(--gold-dark, #C98A1F);
+    color: #fff;
+    border-color: var(--gold-dark, #C98A1F);
+}
+
+.cr-filter-clear i {
+    font-size: 11px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .cr-filter-banner {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+    }
+
+    .cr-filter-text strong {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .cr-filter-clear {
+        width: 100%;
+        justify-content: center;
+    }
+}

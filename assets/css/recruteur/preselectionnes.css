@@ -1,0 +1,483 @@
+/* ==========================================================================
+   PRESELECTIONNES.CSS
+   Module Candidats présélectionnés — Recruteur
+   ========================================================================== */
+
+.pcr-page {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+    font-family: var(--font-body, 'Inter', sans-serif);
+    color: var(--ink, #1B2430);
+    box-sizing: border-box;
+}
+
+.pcr-page,
+.pcr-page * {
+    box-sizing: border-box;
+}
+
+.pcr-page button,
+.pcr-page input,
+.pcr-page select {
+    font-family: inherit;
+}
+
+
+/* HEADER */
+
+.pcr-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.pcr-header-content h1 {
+    margin: 0;
+    font-family: var(--font-display, 'Sora', sans-serif);
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--navy, #10233B);
+}
+
+.pcr-header-content p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--slate, #5B6472);
+}
+
+
+/* STATISTIQUES */
+
+.pcr-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.pcr-stat {
+    border: 1px solid var(--line, #E4E1DA);
+    border-radius: 12px;
+    background: #fff;
+    padding: 14px;
+}
+
+.pcr-stat-value {
+    display: block;
+    font-family: var(--font-display, 'Sora', sans-serif);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy, #10233B);
+}
+
+.pcr-stat-label {
+    display: block;
+    margin-top: 2px;
+    font-size: 10.5px;
+    color: var(--slate, #5B6472);
+}
+
+
+/* TOOLBAR */
+
+.pcr-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.pcr-search-bar {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--line, #E4E1DA);
+    border-radius: 999px;
+    padding: 10px 12px 10px 16px;
+}
+
+.pcr-search-bar:focus-within {
+    border-color: var(--gold-dark, #C98A1F);
+    box-shadow: 0 0 0 3px rgba(201, 138, 31, 0.08);
+}
+
+.pcr-search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+}
+
+.pcr-search-clear {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #F2EDE2;
+    color: var(--slate, #5B6472);
+    cursor: pointer;
+}
+
+.pcr-select {
+    min-height: 39px;
+    border: 1px solid var(--line, #E4E1DA);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 12.5px;
+    background: #fff;
+    cursor: pointer;
+}
+
+
+/* BARRE DE SÉLECTION */
+
+.pcr-selection-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--gold-dark, #C98A1F);
+    border-radius: 12px;
+    background: #FDF9F0;
+}
+
+.pcr-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy, #10233B);
+    cursor: pointer;
+}
+
+
+/* BOUTONS */
+
+.pcr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.pcr-btn-primary {
+    background: var(--navy, #10233B);
+    color: #fff;
+}
+
+.pcr-btn-primary:hover {
+    background: #0A1930;
+}
+
+.pcr-btn-secondary {
+    background: #fff;
+    border-color: var(--gold-dark, #C98A1F);
+    color: var(--gold-dark, #C98A1F);
+}
+
+.pcr-btn-ghost {
+    background: transparent;
+    border-color: var(--line, #E4E1DA);
+    color: var(--slate, #5B6472);
+    padding: 6px 12px;
+    font-size: 11px;
+}
+
+.pcr-btn-ghost:hover {
+    border-color: var(--gold-dark, #C98A1F);
+    color: var(--gold-dark, #C98A1F);
+}
+
+
+/* GROUPES OFFRE / POSTE */
+
+.pcr-offre-group {
+    margin-bottom: 20px;
+    border: 1px solid var(--line, #E4E1DA);
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.pcr-offre-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #FAF9F6;
+    border-bottom: 1px solid var(--line, #E4E1DA);
+    flex-wrap: wrap;
+}
+
+.pcr-offre-header > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display, 'Sora', sans-serif);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy, #10233B);
+}
+
+.pcr-count-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #F2EDE2;
+    color: var(--gold-dark, #C98A1F);
+    font-size: 10.5px;
+    font-weight: 800;
+}
+
+.pcr-postes-list {
+    padding: 12px 16px;
+}
+
+.pcr-poste-group {
+    margin-bottom: 16px;
+}
+
+.pcr-poste-group:last-child {
+    margin-bottom: 0;
+}
+
+.pcr-poste-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.pcr-poste-header strong {
+    font-size: 12.5px;
+    color: var(--navy, #10233B);
+    margin-right: 6px;
+}
+
+
+/* CANDIDATS */
+
+.pcr-candidates-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.pcr-candidate-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #EEEAE2;
+    border-radius: 11px;
+    background: #FAF9F6;
+    padding: 6px;
+    transition: all 0.2s ease;
+}
+
+.pcr-candidate-card:hover {
+    background: #fff;
+    border-color: #DCD5C8;
+}
+
+.pcr-candidate-check input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.pcr-candidate-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    background: transparent;
+    padding: 6px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.pcr-candidate-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--navy, #10233B) 45%, var(--gold, #E4A83B) 100%);
+}
+
+.pcr-candidate-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pcr-avatar-initials {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.pcr-candidate-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.pcr-candidate-info strong {
+    font-size: 12px;
+    color: var(--navy, #10233B);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pcr-candidate-info span {
+    font-size: 10px;
+    color: var(--slate, #5B6472);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pcr-candidate-date {
+    color: #8A9098 !important;
+    font-size: 9px !important;
+}
+
+.pcr-status-badge {
+    flex-shrink: 0;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #FFF5DD;
+    color: var(--gold-dark, #C98A1F);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* ÉTATS */
+
+.pcr-loading-box,
+.pcr-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--slate, #5B6472);
+}
+
+.pcr-empty-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F7F4EE;
+    color: #AAA49B;
+    font-size: 18px;
+}
+
+.pcr-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #F2EDE2;
+    border-top-color: var(--gold-dark, #C98A1F);
+    border-radius: 50%;
+    animation: pcrSpin 0.7s linear infinite;
+}
+
+@keyframes pcrSpin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* TOASTS */
+
+.pcr-toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 8000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.pcr-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 300px;
+    padding: 12px 14px;
+    border: 1px solid var(--line, #E4E1DA);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(16, 35, 59, 0.14);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.pcr-toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.pcr-toast-success i { color: var(--success, #1F7A5C); }
+.pcr-toast-error i { color: var(--danger, #C24C3F); }
+.pcr-toast-info i { color: var(--navy, #10233B); }
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .pcr-stats { grid-template-columns: repeat(3, 1fr); }
+    .pcr-candidates-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .pcr-page { padding: 18px 12px 45px; }
+    .pcr-header { flex-direction: column; align-items: stretch; }
+    .pcr-toolbar { flex-direction: column; align-items: stretch; }
+    .pcr-select { width: 100%; }
+    .pcr-offre-header { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,3166 @@
+/* ==========================================================================
+   THEME.CSS — Mode sombre global
+   À charger APRÈS les autres CSS pour surcharger les variables
+   ========================================================================== */
+
+/* ==========================================================================
+   MODE SOMBRE — Redéfinition des variables
+   ========================================================================== */
+
+html.dark-mode {
+
+    /* Palette principale */
+    --navy:           #E8EDF5;
+    --navy-2:         #D5DEEA;
+    --gold:           #E4A83B;
+    --gold-dark:      #F0B854;
+    --slate:          #A0A9B8;
+
+    /* Fond & texte */
+    --ink:            #F1F5FB;
+    --bg:             #0F1419;
+    --bg-soft:        #1A2129;
+    --card:           #1E262F;
+    --white:          #1E262F;
+
+    /* Lignes & bordures */
+    --line:           #2C3641;
+    --line-soft:      #232B34;
+    --border:         #2C3641;
+
+    /* États */
+    --success:        #34D399;
+    --danger:         #F87171;
+    --warning:        #FBBF24;
+
+    /* Fond global */
+    background: var(--bg);
+    color: var(--ink);
+}
+
+html.dark-mode body {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+html.dark-mode .candidate-header {
+    background: var(--card);
+    border-bottom-color: var(--line);
+}
+
+html.dark-mode .site-logo .logo-text,
+html.dark-mode .header-link,
+html.dark-mode .header-icon-btn,
+html.dark-mode .profile-name {
+    color: var(--ink);
+}
+
+html.dark-mode .header-link:hover,
+html.dark-mode .header-link.active {
+    background: rgba(228, 168, 59, 0.15);
+    color: var(--gold);
+}
+
+html.dark-mode .header-search input {
+    background: var(--bg-soft);
+    color: var(--ink);
+}
+
+html.dark-mode .header-search input::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .dropdown-menu {
+    background: var(--card);
+    border-color: var(--line);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+html.dark-mode .app-item,
+html.dark-mode .profile-menu-item {
+    color: var(--ink);
+}
+
+html.dark-mode .app-item:hover,
+html.dark-mode .profile-menu-item:hover {
+    background: var(--bg-soft);
+}
+
+html.dark-mode .profile-menu-head {
+    border-bottom-color: var(--line);
+}
+
+/* ==========================================================================
+   DASHBOARD MAIN
+   ========================================================================== */
+
+html.dark-mode .dashboard-main,
+html.dark-mode .main-content {
+    background: var(--bg);
+}
+
+html.dark-mode .loading-box {
+    color: var(--ink);
+}
+
+/* ==========================================================================
+   CARTES GÉNÉRIQUES (feed, offres, candidatures…)
+   ========================================================================== */
+
+html.dark-mode .rh-feed-card,
+html.dark-mode .ac-post,
+html.dark-mode .cx-card,
+html.dark-mode .mo-card,
+html.dark-mode .cr-col-list,
+html.dark-mode .ao-card,
+html.dark-mode .od-card,
+html.dark-mode .od-stat,
+html.dark-mode .ao-stat,
+html.dark-mode .mo-stat,
+html.dark-mode .cr-stat,
+html.dark-mode .ac-side-card,
+html.dark-mode .rh-sidebar-card,
+html.dark-mode .ac-side-item,
+html.dark-mode .ac-discover-card,
+html.dark-mode .ac-suggestion-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .rh-feed-card:hover,
+html.dark-mode .ac-post:hover,
+html.dark-mode .cx-card:hover,
+html.dark-mode .mo-card:hover,
+html.dark-mode .od-card:hover {
+    border-color: var(--gold-dark);
+}
+
+/* ==========================================================================
+   TITRES & TEXTES
+   ========================================================================== */
+
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode h5,
+html.dark-mode h6 {
+    color: var(--ink);
+}
+
+html.dark-mode p,
+html.dark-mode span,
+html.dark-mode small,
+html.dark-mode strong,
+html.dark-mode label {
+    color: inherit;
+}
+
+html.dark-mode .rh-empty,
+html.dark-mode .ac-empty-state,
+html.dark-mode .cx-empty-state,
+html.dark-mode .mo-empty-state,
+html.dark-mode .cr-list-empty,
+html.dark-mode .ao-empty,
+html.dark-mode .od-empty {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--slate);
+}
+
+/* ==========================================================================
+   INPUTS / SELECT / TEXTAREA
+   ========================================================================== */
+
+html.dark-mode input[type="text"],
+html.dark-mode input[type="search"],
+html.dark-mode input[type="number"],
+html.dark-mode input[type="date"],
+html.dark-mode input[type="email"],
+html.dark-mode input[type="tel"],
+html.dark-mode input[type="url"],
+html.dark-mode textarea,
+html.dark-mode select {
+    background: var(--bg-soft);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode input::placeholder,
+html.dark-mode textarea::placeholder {
+    color: var(--slate);
+    opacity: 0.7;
+}
+
+html.dark-mode input:focus,
+html.dark-mode textarea:focus,
+html.dark-mode select:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, 0.15);
+}
+
+/* ==========================================================================
+   BOUTONS
+   ========================================================================== */
+
+html.dark-mode .primary-action,
+html.dark-mode .btn-primary,
+html.dark-mode .rh-btn-primary,
+html.dark-mode .ao-btn-primary,
+html.dark-mode .od-btn-primary {
+    background: var(--gold-dark);
+    color: #0F1419;
+}
+
+html.dark-mode .primary-action:hover,
+html.dark-mode .btn-primary:hover {
+    background: var(--gold);
+}
+
+html.dark-mode .secondary-action,
+html.dark-mode .btn-secondary,
+html.dark-mode .rh-btn-secondary,
+html.dark-mode .ao-btn-light,
+html.dark-mode .od-btn-secondary {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .secondary-action:hover,
+html.dark-mode .btn-secondary:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+}
+
+/* ==========================================================================
+   MENUS DÉROULANTS / POPOVERS
+   ========================================================================== */
+
+html.dark-mode .ac-post-menu,
+html.dark-mode .cx-glass-menu,
+html.dark-mode .ao-dropdown,
+html.dark-mode .post-menu,
+html.dark-mode .dropdown-menu,
+html.dark-mode .search-dropdown {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .ac-post-menu button,
+html.dark-mode .cx-glass-menu button,
+html.dark-mode .ao-dropdown button {
+    color: var(--ink);
+}
+
+html.dark-mode .ac-post-menu button:hover,
+html.dark-mode .cx-glass-menu button:hover,
+html.dark-mode .ao-dropdown button:hover {
+    background: var(--bg-soft);
+}
+
+/* ==========================================================================
+   TOASTS
+   ========================================================================== */
+
+html.dark-mode .rh-toast,
+html.dark-mode .ac-toast,
+html.dark-mode .cx-toast,
+html.dark-mode .mo-toast,
+html.dark-mode .cr-toast,
+html.dark-mode .ao-toast,
+html.dark-mode .od-toast,
+html.dark-mode .publier-toast {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+/* ==========================================================================
+   MODALS
+   ========================================================================== */
+
+html.dark-mode .rh-modal-content,
+html.dark-mode .ac-modal-content,
+html.dark-mode .cx-modal-content,
+html.dark-mode .ao-modal-content,
+html.dark-mode .od-modal-content {
+    background: var(--card);
+    color: var(--ink);
+}
+
+html.dark-mode .rh-modal-content h3,
+html.dark-mode .cx-modal-content h3,
+html.dark-mode .ao-modal-content h3 {
+    color: var(--ink);
+}
+
+html.dark-mode .rh-modal-content p,
+html.dark-mode .cx-modal-content p {
+    color: var(--slate);
+}
+
+/* ==========================================================================
+   SCROLLBAR (bonus)
+   ========================================================================== */
+
+html.dark-mode ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html.dark-mode ::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+html.dark-mode ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 5px;
+}
+
+html.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-dark);
+}
+
+/* ==========================================================================
+   BOUTON THEME (dans le header)
+   ========================================================================== */
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--slate, #5B6472);
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(228, 168, 59, 0.15);
+    color: var(--gold-dark, #C98A1F);
+    transform: scale(1.05);
+}
+
+html.dark-mode .theme-toggle-btn {
+    color: var(--gold-dark);
+}
+
+html.dark-mode .theme-toggle-btn:hover {
+    background: rgba(228, 168, 59, 0.2);
+}
+
+/* Variante avec label */
+.theme-toggle-btn.with-label {
+    width: auto;
+    border-radius: 999px;
+    padding: 8px 14px;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* Animation de transition globale */
+html, body, input, textarea, select, button,
+.rh-feed-card, .ac-post, .cx-card, .mo-card, .ao-card, .od-card {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+}
+/* ==========================================================================
+   AJOUTS MODE SOMBRE — Vues candidat
+   ========================================================================== */
+
+/* --- Surcharger --cream en dark --- */
+html.dark-mode {
+    --cream: #1A2129;   /* au lieu de #F7F5F1 */
+}
+
+/* --- Header : recherche, bouton apps, items du menu apps --- */
+
+html.dark-mode .header-search {
+    background: var(--bg-soft);
+    border-color: var(--line);
+}
+
+html.dark-mode .header-search input {
+    background: transparent;
+    color: var(--ink);
+}
+
+html.dark-mode .header-search input:focus {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .header-icon-btn {
+    background: var(--bg-soft);
+    color: var(--slate);
+    border-color: var(--line);
+}
+
+html.dark-mode .header-icon-btn:hover {
+    background: #2C3641;
+    color: var(--ink);
+}
+
+html.dark-mode .app-item {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .app-item:hover {
+    background: #2C3641;
+    color: var(--gold-dark);
+}
+
+html.dark-mode .app-item i {
+    color: var(--gold-dark);
+}
+
+html.dark-mode .profile-btn {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .profile-btn:hover {
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .profile-name {
+    color: var(--ink);
+}
+
+
+/* ==========================================================================
+   VUE ACCUEIL CANDIDAT (ac-*)
+   ========================================================================== */
+
+/* Bloc "créer une publication" */
+
+html.dark-mode .ac-create-post {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ac-create-post input,
+html.dark-mode .ac-create-post textarea {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .ac-create-post input::placeholder,
+html.dark-mode .ac-create-post textarea::placeholder {
+    color: var(--slate);
+}
+
+/* Panneau emoji */
+
+html.dark-mode .ac-emoji-panel {
+    background: var(--card);
+    border-color: var(--line);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+}
+
+html.dark-mode .ac-emoji-panel button,
+html.dark-mode .ac-emoji-panel span {
+    color: var(--ink);
+}
+
+html.dark-mode .ac-emoji-panel button:hover {
+    background: var(--bg-soft);
+}
+
+/* Bloc découverte / carrousel */
+
+html.dark-mode .ac-carousel-block,
+html.dark-mode .ac-discover-block {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ac-carousel-block h2,
+html.dark-mode .ac-carousel-block h3,
+html.dark-mode .ac-discover-block h2,
+html.dark-mode .ac-discover-block h3 {
+    color: var(--ink);
+}
+
+html.dark-mode .ac-carousel-block p,
+html.dark-mode .ac-discover-block p {
+    color: var(--slate);
+}
+
+/* Flèches du carrousel */
+
+html.dark-mode .ac-carousel-arrow {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ac-carousel-arrow:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Skeleton (placeholder de chargement) */
+
+html.dark-mode .ac-skeleton-post {
+    background: var(--card);
+    border-color: var(--line);
+}
+
+html.dark-mode .ac-skeleton-post * {
+    background: var(--bg-soft) !important;
+}
+/* ==========================================================================
+   VUE OFFRES (candidat) — of-*
+   ========================================================================== */
+
+/* Container / page */
+
+html.dark-mode .of-page {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* Cartes de stats */
+
+html.dark-mode .of-stat-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .of-stat-card h2,
+html.dark-mode .of-stat-card h3,
+html.dark-mode .of-stat-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .of-stat-card p,
+html.dark-mode .of-stat-card span,
+html.dark-mode .of-stat-card small {
+    color: var(--slate);
+}
+
+/* Boutons toolbar et light */
+
+html.dark-mode .of-toolbar-btn,
+html.dark-mode .of-btn-light {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .of-toolbar-btn:hover,
+html.dark-mode .of-btn-light:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* État vide */
+
+html.dark-mode .of-empty-state {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--slate);
+}
+
+html.dark-mode .of-empty-state h2,
+html.dark-mode .of-empty-state h3 {
+    color: var(--ink);
+}
+
+html.dark-mode .of-empty-state p {
+    color: var(--slate);
+}
+
+html.dark-mode .of-empty-state-icon,
+html.dark-mode .of-detail-empty-icon {
+    background: var(--bg-soft);
+    color: var(--gold-dark);
+}
+
+/* Panneau de détail (aside) */
+
+html.dark-mode .of-detail-panel {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .of-detail-panel h2,
+html.dark-mode .of-detail-panel h3,
+html.dark-mode .of-detail-panel strong {
+    color: var(--ink);
+}
+
+html.dark-mode .of-detail-panel p,
+html.dark-mode .of-detail-panel span,
+html.dark-mode .of-detail-panel small,
+html.dark-mode .of-detail-panel label {
+    color: var(--slate);
+}
+
+/* Drawer de filtres */
+
+html.dark-mode .of-filters-drawer {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .6);
+}
+
+html.dark-mode .of-filters-drawer h2,
+html.dark-mode .of-filters-drawer h3,
+html.dark-mode .of-filters-drawer label,
+html.dark-mode .of-filters-drawer strong {
+    color: var(--ink);
+}
+
+html.dark-mode .of-filters-drawer p,
+html.dark-mode .of-filters-drawer span {
+    color: var(--slate);
+}
+
+html.dark-mode .of-filters-close {
+    background: var(--bg-soft);
+    color: var(--slate);
+    border-color: var(--line);
+}
+
+html.dark-mode .of-filters-close:hover {
+    background: #2C3641;
+    color: var(--danger);
+}
+
+/* Checkbox */
+
+html.dark-mode .of-checkbox {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .of-checkbox input:checked + *,
+html.dark-mode .of-checkbox input:checked ~ * {
+    background: var(--gold-dark);
+    border-color: var(--gold-dark);
+    color: #0F1419;
+}
+
+/* Modales */
+
+html.dark-mode .of-modal-dialog {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7);
+}
+
+html.dark-mode .of-modal-dialog h2,
+html.dark-mode .of-modal-dialog h3,
+html.dark-mode .of-modal-dialog strong,
+html.dark-mode .of-modal-dialog label {
+    color: var(--ink);
+}
+
+html.dark-mode .of-modal-dialog p,
+html.dark-mode .of-modal-dialog span,
+html.dark-mode .of-modal-dialog small {
+    color: var(--slate);
+}
+
+html.dark-mode .of-modal-close {
+    background: var(--bg-soft);
+    color: var(--slate);
+    border-color: var(--line);
+}
+
+html.dark-mode .of-modal-close:hover {
+    background: #2C3641;
+    color: var(--danger);
+}
+
+html.dark-mode .of-modal-dialog input,
+html.dark-mode .of-modal-dialog textarea,
+html.dark-mode .of-modal-dialog select {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .of-modal-dialog input::placeholder,
+html.dark-mode .of-modal-dialog textarea::placeholder {
+    color: var(--slate);
+}
+
+/* Boutons partage */
+
+html.dark-mode .of-share-action {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .of-share-action:hover {
+    background: var(--bg-soft);
+    color: var(--gold-dark);
+    border-color: var(--gold-dark);
+}
+
+/* Overlay de modale (si présent) */
+
+html.dark-mode .of-modal-overlay {
+    background: rgba(0, 0, 0, .7);
+}
+/* ==========================================================================
+   VUE CANDIDATURES (candidat) — cx-*
+   ========================================================================== */
+
+/* Cartes de stats (avec variantes de couleur) */
+
+html.dark-mode .cx-stat-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cx-stat-card:hover {
+    background: #232B34;
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .cx-stat-card h2,
+html.dark-mode .cx-stat-card h3,
+html.dark-mode .cx-stat-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .cx-stat-card p,
+html.dark-mode .cx-stat-card span,
+html.dark-mode .cx-stat-card small {
+    color: var(--slate);
+}
+
+/* Variantes colorées : on garde la teinte d'accent mais sur fond sombre */
+
+html.dark-mode .cx-stat-card--blue {
+    border-left: 3px solid #60A5FA;
+}
+
+html.dark-mode .cx-stat-card--orange {
+    border-left: 3px solid #FBBF24;
+}
+
+html.dark-mode .cx-stat-card--green {
+    border-left: 3px solid #34D399;
+}
+
+html.dark-mode .cx-stat-card--purple {
+    border-left: 3px solid #A78BFA;
+}
+
+/* Barre de recherche */
+
+html.dark-mode .cx-search-bar {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cx-search-bar input {
+    background: transparent;
+    color: var(--ink);
+}
+
+html.dark-mode .cx-search-bar input::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .cx-search-bar i {
+    color: var(--slate);
+}
+
+html.dark-mode .cx-search-bar:focus-within {
+    border-color: var(--gold-dark);
+}
+
+/* Onglets */
+
+html.dark-mode .cx-tabs {
+    background: var(--card);
+    border-color: var(--line);
+}
+
+html.dark-mode .cx-tabs button,
+html.dark-mode .cx-tabs a {
+    color: var(--slate);
+    background: transparent;
+    border-color: transparent;
+}
+
+html.dark-mode .cx-tabs button:hover,
+html.dark-mode .cx-tabs a:hover {
+    color: var(--ink);
+    background: var(--bg-soft);
+}
+
+html.dark-mode .cx-tabs button.active,
+html.dark-mode .cx-tabs a.active,
+html.dark-mode .cx-tabs .is-active {
+    color: var(--gold-dark);
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+}
+
+/* Boutons */
+
+html.dark-mode .cx-btn-profile,
+html.dark-mode .cx-btn-light {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cx-btn-profile:hover,
+html.dark-mode .cx-btn-light:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Cartes de candidature (au cas où elles apparaîtraient plus bas) */
+
+html.dark-mode .cx-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cx-card:hover {
+    border-color: var(--gold-dark);
+    background: #232B34;
+}
+
+html.dark-mode .cx-card h2,
+html.dark-mode .cx-card h3,
+html.dark-mode .cx-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .cx-card p,
+html.dark-mode .cx-card span,
+html.dark-mode .cx-card small {
+    color: var(--slate);
+}
+
+/* État vide */
+
+html.dark-mode .cx-empty-state {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--slate);
+}
+
+html.dark-mode .cx-empty-state h2,
+html.dark-mode .cx-empty-state h3 {
+    color: var(--ink);
+}
+
+html.dark-mode .cx-empty-state i {
+    color: var(--gold-dark);
+}
+
+/* Menu contextuel (glass menu) */
+
+html.dark-mode .cx-glass-menu {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+}
+
+html.dark-mode .cx-glass-menu button {
+    color: var(--ink);
+}
+
+html.dark-mode .cx-glass-menu button:hover {
+    background: var(--bg-soft);
+    color: var(--gold-dark);
+}
+
+/* Modale */
+
+html.dark-mode .cx-modal-content {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .cx-modal-content h3 {
+    color: var(--ink);
+}
+
+html.dark-mode .cx-modal-content p {
+    color: var(--slate);
+}
+
+/* Toast */
+
+html.dark-mode .cx-toast {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+/* ==========================================================================
+   VUE CANDIDATURES (recruteur) — ca-*
+   ========================================================================== */
+
+/* Cartes de stats */
+
+html.dark-mode .ca-stat-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ca-stat-card:hover {
+    background: #232B34;
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .ca-stat-card h2,
+html.dark-mode .ca-stat-card h3,
+html.dark-mode .ca-stat-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .ca-stat-card p,
+html.dark-mode .ca-stat-card span,
+html.dark-mode .ca-stat-card small {
+    color: var(--slate);
+}
+
+/* Boutons de filtre */
+
+html.dark-mode .ca-filter {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ca-filter:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+html.dark-mode .ca-filter.active,
+html.dark-mode .ca-filter.is-active {
+    background: var(--gold-dark);
+    color: #0F1419;
+    border-color: var(--gold-dark);
+}
+
+/* Panneau liste */
+
+html.dark-mode .ca-list-panel {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+/* Cartes de candidature */
+
+html.dark-mode .ca-candidature-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ca-candidature-card:hover {
+    background: #232B34;
+    border-color: var(--gold-dark);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+}
+
+html.dark-mode .ca-candidature-card h2,
+html.dark-mode .ca-candidature-card h3,
+html.dark-mode .ca-candidature-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .ca-candidature-card p,
+html.dark-mode .ca-candidature-card span,
+html.dark-mode .ca-candidature-card small {
+    color: var(--slate);
+}
+
+/* Modale */
+
+html.dark-mode .ca-modal-dialog {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7);
+}
+
+html.dark-mode .ca-modal-dialog h2,
+html.dark-mode .ca-modal-dialog h3,
+html.dark-mode .ca-modal-dialog strong,
+html.dark-mode .ca-modal-dialog label {
+    color: var(--ink);
+}
+
+html.dark-mode .ca-modal-dialog p,
+html.dark-mode .ca-modal-dialog span,
+html.dark-mode .ca-modal-dialog small {
+    color: var(--slate);
+}
+
+html.dark-mode .ca-modal-dialog input,
+html.dark-mode .ca-modal-dialog textarea,
+html.dark-mode .ca-modal-dialog select {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .ca-modal-dialog input::placeholder,
+html.dark-mode .ca-modal-dialog textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .ca-modal-overlay,
+html.dark-mode .ca-modal-backdrop {
+    background: rgba(0, 0, 0, .7);
+}
+
+/* Boutons secondaires */
+
+html.dark-mode .ca-btn.ca-btn-secondary {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ca-btn.ca-btn-secondary:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Toast */
+
+html.dark-mode .ca-toast {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+}
+/* ==========================================================================
+   VUE MESSAGES (candidat + recruteur — même CSS)
+   ========================================================================== */
+
+html.dark-mode .msg-popover {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .6);
+}
+
+html.dark-mode .msg-popover h2,
+html.dark-mode .msg-popover h3,
+html.dark-mode .msg-popover strong {
+    color: var(--ink);
+}
+
+html.dark-mode .msg-popover p,
+html.dark-mode .msg-popover span,
+html.dark-mode .msg-popover small {
+    color: var(--slate);
+}
+
+html.dark-mode .msg-popover button,
+html.dark-mode .msg-popover a {
+    color: var(--ink);
+}
+
+html.dark-mode .msg-popover button:hover,
+html.dark-mode .msg-popover a:hover {
+    background: var(--bg-soft);
+    color: var(--gold-dark);
+}
+
+html.dark-mode .msg-popover hr,
+html.dark-mode .msg-popover .msg-popover-divider {
+    border-color: var(--line);
+}
+/* ==========================================================================
+   WIDGET MESSAGES (candidat + recruteur) — msg-widget*
+   ========================================================================== */
+
+/* Conteneur du widget */
+
+html.dark-mode .msg-widget {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .6);
+}
+
+html.dark-mode .msg-widget.is-open {
+    background: var(--card);
+}
+
+/* Colonnes du widget (liste + chat) */
+
+html.dark-mode .msg-widget__col {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .msg-widget__col--chat {
+    background: var(--card);
+}
+
+html.dark-mode .msg-widget__col h2,
+html.dark-mode .msg-widget__col h3,
+html.dark-mode .msg-widget__col strong {
+    color: var(--ink);
+}
+
+html.dark-mode .msg-widget__col p,
+html.dark-mode .msg-widget__col span,
+html.dark-mode .msg-widget__col small {
+    color: var(--slate);
+}
+
+/* Badge (compteur de messages non lus) */
+
+html.dark-mode .msg-widget__badge {
+    background: var(--danger);
+    color: #ffffff;
+}
+
+/* Boutons icône (retour, emoji, attachement, image) */
+
+html.dark-mode .msg-icon-btn {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .msg-icon-btn:hover {
+    background: var(--bg-soft);
+    color: var(--gold-dark);
+    border-color: var(--gold-dark);
+}
+
+/* Bouton retour */
+
+html.dark-mode .msg-back-btn {
+    background: var(--card);
+    color: var(--ink);
+}
+
+html.dark-mode .msg-back-btn:hover {
+    background: var(--bg-soft);
+    color: var(--gold-dark);
+}
+
+/* Composer (zone de saisie du message) */
+
+html.dark-mode .msg-composer {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .msg-composer input,
+html.dark-mode .msg-composer textarea {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .msg-composer input::placeholder,
+html.dark-mode .msg-composer textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .msg-composer input:focus,
+html.dark-mode .msg-composer textarea:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+/* Boutons emoji / attachement / image */
+
+html.dark-mode .msg-emoji-btn,
+html.dark-mode .msg-attach-btn,
+html.dark-mode .msg-image-btn {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .msg-emoji-btn:hover,
+html.dark-mode .msg-attach-btn:hover,
+html.dark-mode .msg-image-btn:hover {
+    background: var(--bg-soft);
+    color: var(--gold-dark);
+    border-color: var(--gold-dark);
+}
+
+/* Panneaux annexes (emoji picker, pièces jointes) si présents */
+
+html.dark-mode .msg-emoji-panel,
+html.dark-mode .msg-attach-panel,
+html.dark-mode .msg-image-panel {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .6);
+}
+/* ==========================================================================
+   VUE NOTIFICATIONS (candidat + recruteur) — no-*
+   ========================================================================== */
+
+/* Popover principal */
+
+html.dark-mode .no-popover {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .6);
+}
+
+html.dark-mode .no-popover h2,
+html.dark-mode .no-popover h3,
+html.dark-mode .no-popover strong {
+    color: var(--ink);
+}
+
+html.dark-mode .no-popover p,
+html.dark-mode .no-popover span,
+html.dark-mode .no-popover small {
+    color: var(--slate);
+}
+
+/* En-tête du popover */
+
+html.dark-mode .no-popover-header {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .no-popover-header h2,
+html.dark-mode .no-popover-header h3 {
+    color: var(--ink);
+}
+
+html.dark-mode .no-popover-header button {
+    color: var(--slate);
+    background: transparent;
+}
+
+html.dark-mode .no-popover-header button:hover {
+    color: var(--gold-dark);
+    background: var(--bg-soft);
+}
+
+/* Onglets du popover */
+
+html.dark-mode .no-popover-tabs {
+    background: var(--card);
+    border-color: var(--line);
+}
+
+html.dark-mode .no-popover-tabs button,
+html.dark-mode .no-popover-tabs a {
+    color: var(--slate);
+    background: transparent;
+    border-color: transparent;
+}
+
+html.dark-mode .no-popover-tabs button:hover,
+html.dark-mode .no-popover-tabs a:hover {
+    color: var(--ink);
+    background: var(--bg-soft);
+}
+
+html.dark-mode .no-popover-tabs button.active,
+html.dark-mode .no-popover-tabs a.active,
+html.dark-mode .no-popover-tabs .is-active {
+    color: var(--gold-dark);
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+}
+
+/* Items de notification (au cas où ils apparaîtraient en dessous) */
+
+html.dark-mode .no-item,
+html.dark-mode .no-notification,
+html.dark-mode .no-popover-item {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .no-item:hover,
+html.dark-mode .no-notification:hover,
+html.dark-mode .no-popover-item:hover {
+    background: var(--bg-soft);
+}
+
+html.dark-mode .no-item.unread,
+html.dark-mode .no-notification.unread,
+html.dark-mode .no-popover-item.unread,
+html.dark-mode .no-item.is-unread,
+html.dark-mode .no-notification.is-unread,
+html.dark-mode .no-popover-item.is-unread {
+    background: rgba(228, 168, 59, .08);
+    border-color: rgba(228, 168, 59, .25);
+}
+
+html.dark-mode .no-item strong,
+html.dark-mode .no-notification strong,
+html.dark-mode .no-popover-item strong {
+    color: var(--ink);
+}
+
+html.dark-mode .no-item p,
+html.dark-mode .no-item span,
+html.dark-mode .no-item small,
+html.dark-mode .no-notification p,
+html.dark-mode .no-notification span,
+html.dark-mode .no-notification small,
+html.dark-mode .no-popover-item p,
+html.dark-mode .no-popover-item span,
+html.dark-mode .no-popover-item small {
+    color: var(--slate);
+}
+
+/* État vide */
+
+html.dark-mode .no-empty,
+html.dark-mode .no-popover-empty {
+    background: var(--card);
+    color: var(--slate);
+}
+
+html.dark-mode .no-empty i,
+html.dark-mode .no-popover-empty i {
+    color: var(--gold-dark);
+}
+/* ==========================================================================
+   VUE PROFIL (candidat + recruteur) — pf-*
+   ========================================================================== */
+
+/* Bouton retour */
+
+html.dark-mode .pf-back-btn {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .pf-back-btn:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Section héro (bandeau du profil) */
+
+html.dark-mode .pf-hero {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .pf-hero h1,
+html.dark-mode .pf-hero h2,
+html.dark-mode .pf-hero h3,
+html.dark-mode .pf-hero strong {
+    color: var(--ink);
+}
+
+html.dark-mode .pf-hero p,
+html.dark-mode .pf-hero span,
+html.dark-mode .pf-hero small {
+    color: var(--slate);
+}
+
+/* Avatar */
+
+html.dark-mode .pf-avatar-wrapper {
+    background: var(--card);
+    border-color: var(--line);
+}
+
+html.dark-mode .pf-avatar-wrapper img {
+    background: var(--bg-soft);
+}
+
+/* Cartes de contenu (infos, expériences, formations, etc.) */
+
+html.dark-mode .pf-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .pf-card h2,
+html.dark-mode .pf-card h3,
+html.dark-mode .pf-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .pf-card p,
+html.dark-mode .pf-card span,
+html.dark-mode .pf-card small,
+html.dark-mode .pf-card label {
+    color: var(--slate);
+}
+
+/* Champs de formulaire dans la carte */
+
+html.dark-mode .pf-card input,
+html.dark-mode .pf-card textarea,
+html.dark-mode .pf-card select {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .pf-card input::placeholder,
+html.dark-mode .pf-card textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .pf-card input:focus,
+html.dark-mode .pf-card textarea:focus,
+html.dark-mode .pf-card select:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+/* Boutons secondaires (light/outline) dans les cartes */
+
+html.dark-mode .pf-btn-light,
+html.dark-mode .pf-btn-secondary,
+html.dark-mode .pf-btn-outline {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .pf-btn-light:hover,
+html.dark-mode .pf-btn-secondary:hover,
+html.dark-mode .pf-btn-outline:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Modales éventuelles (édition, upload photo) */
+
+html.dark-mode .pf-modal-dialog,
+html.dark-mode .pf-modal-content {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7);
+}
+
+html.dark-mode .pf-modal-dialog h2,
+html.dark-mode .pf-modal-dialog h3,
+html.dark-mode .pf-modal-dialog strong {
+    color: var(--ink);
+}
+
+html.dark-mode .pf-modal-dialog p,
+html.dark-mode .pf-modal-dialog span,
+html.dark-mode .pf-modal-dialog small {
+    color: var(--slate);
+}
+
+html.dark-mode .pf-modal-overlay {
+    background: rgba(0, 0, 0, .7);
+}
+
+/* Menus déroulants (actions) */
+
+html.dark-mode .pf-dropdown,
+html.dark-mode .pf-menu {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .5);
+}
+
+html.dark-mode .pf-dropdown button,
+html.dark-mode .pf-menu button,
+html.dark-mode .pf-dropdown a,
+html.dark-mode .pf-menu a {
+    color: var(--ink);
+}
+
+html.dark-mode .pf-dropdown button:hover,
+html.dark-mode .pf-menu button:hover,
+html.dark-mode .pf-dropdown a:hover,
+html.dark-mode .pf-menu a:hover {
+    background: var(--bg-soft);
+    color: var(--gold-dark);
+}
+/* ==========================================================================
+   VUE CANDIDATURE DÉTAIL (recruteur) — ca-detail-*
+   ========================================================================== */
+
+/* En-tête de la candidature */
+
+html.dark-mode .ca-detail-header {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ca-detail-header h1,
+html.dark-mode .ca-detail-header h2,
+html.dark-mode .ca-detail-header h3,
+html.dark-mode .ca-detail-header strong {
+    color: var(--ink);
+}
+
+html.dark-mode .ca-detail-header p,
+html.dark-mode .ca-detail-header span,
+html.dark-mode .ca-detail-header small {
+    color: var(--slate);
+}
+
+/* Bouton retour */
+
+html.dark-mode .ca-detail-back {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ca-detail-back:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Barre d'actions (accepter, refuser, présélectionner, etc.) */
+
+html.dark-mode .ca-detail-actions {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ca-detail-actions button {
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .ca-detail-actions button:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Sections (expérience, formation, compétences, lettre…) */
+
+html.dark-mode .ca-detail-section {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ca-detail-section h2,
+html.dark-mode .ca-detail-section h3,
+html.dark-mode .ca-detail-section strong {
+    color: var(--ink);
+}
+
+html.dark-mode .ca-detail-section p,
+html.dark-mode .ca-detail-section span,
+html.dark-mode .ca-detail-section small {
+    color: var(--slate);
+}
+
+/* Cartes sidebar (résumé, contact, CV…) */
+
+html.dark-mode .ca-sidebar-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .ca-sidebar-card h2,
+html.dark-mode .ca-sidebar-card h3,
+html.dark-mode .ca-sidebar-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .ca-sidebar-card p,
+html.dark-mode .ca-sidebar-card span,
+html.dark-mode .ca-sidebar-card small {
+    color: var(--slate);
+}
+
+html.dark-mode .ca-sidebar-card a {
+    color: var(--gold-dark);
+}
+
+html.dark-mode .ca-sidebar-card a:hover {
+    color: var(--gold);
+}
+
+/* Composer de message dans la page (réponse au candidat) */
+
+html.dark-mode .msg-composer {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .msg-composer input,
+html.dark-mode .msg-composer textarea {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .msg-composer input::placeholder,
+html.dark-mode .msg-composer textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .msg-composer input:focus,
+html.dark-mode .msg-composer textarea:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+/* Modales éventuelles (confirmation, changement de statut) */
+
+html.dark-mode .ca-detail-modal,
+html.dark-mode .ca-detail-modal-dialog {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7);
+}
+
+html.dark-mode .ca-detail-modal-overlay {
+    background: rgba(0, 0, 0, .7);
+}
+/* ==========================================================================
+   VUE OFFRE DÉTAIL (candidat + recruteur) — of-* (compléments)
+   ========================================================================== */
+
+/* Wrapper de la page */
+
+html.dark-mode .of-page {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* Bloc d'informations rapides */
+
+html.dark-mode .of-detail-quickinfo {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .of-detail-quickinfo strong {
+    color: var(--ink);
+}
+
+html.dark-mode .of-detail-quickinfo span,
+html.dark-mode .of-detail-quickinfo small {
+    color: var(--slate);
+}
+
+/* Chips (compétences, tags) */
+
+html.dark-mode .of-comp-chip {
+    background: var(--bg-soft);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .of-comp-chip:hover {
+    background: #2C3641;
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Carte entreprise */
+
+html.dark-mode .of-entreprise-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .of-entreprise-card h2,
+html.dark-mode .of-entreprise-card h3,
+html.dark-mode .of-entreprise-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .of-entreprise-card p,
+html.dark-mode .of-entreprise-card span,
+html.dark-mode .of-entreprise-card small {
+    color: var(--slate);
+}
+
+/* Bouton icône large (partager, sauvegarder, etc.) */
+
+html.dark-mode .of-btn-icon-large {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .of-btn-icon-large:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Composer de message (postuler / contacter) */
+
+html.dark-mode .msg-composer {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .msg-composer input,
+html.dark-mode .msg-composer textarea {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .msg-composer input::placeholder,
+html.dark-mode .msg-composer textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .msg-composer input:focus,
+html.dark-mode .msg-composer textarea:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+/* Modale de candidature éventuelle */
+
+html.dark-mode .of-modal-dialog,
+html.dark-mode .of-modal-content {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7);
+}
+
+html.dark-mode .of-modal-overlay {
+    background: rgba(0, 0, 0, .7);
+}
+/* ==========================================================================
+   VUE OFFRES / OFFRE DÉTAIL — Surcharge de #offresPage et --of-cream
+   ========================================================================== */
+
+/* 1. Surcharger la variable locale --of-cream (et autres --of-* si présentes) */
+
+html.dark-mode #offresPage,
+html.dark-mode .of-page {
+    --of-cream:        #1A2129 !important;
+    --of-white:        #1E262F !important;
+    --of-card:         #1E262F !important;
+    --of-bg:           #0F1419 !important;
+    --of-bg-soft:      #1A2129 !important;
+    --of-ink:          #F1F5FB !important;
+    --of-dark:         #F1F5FB !important;
+    --of-slate:        #A0A9B8 !important;
+    --of-gray:         #A0A9B8 !important;
+    --of-line:         #2C3641 !important;
+    --of-border:       #2C3641 !important;
+}
+
+/* 2. Cibler explicitement #offresPage (spécificité ID) */
+
+html.dark-mode #offresPage {
+    background: var(--bg) !important;
+    color: var(--ink) !important;
+}
+
+/* 3. Conserver .of-page en filet de sécurité */
+
+html.dark-mode .of-page {
+    background: var(--bg) !important;
+    color: var(--ink) !important;
+}
+/* ==========================================================================
+   VUE RECHERCHE (candidat + recruteur — CSS partagé)
+   ========================================================================== */
+
+html.dark-mode .recherche-section {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .recherche-section h2,
+html.dark-mode .recherche-section h3,
+html.dark-mode .recherche-section strong {
+    color: var(--ink);
+}
+
+html.dark-mode .recherche-section p,
+html.dark-mode .recherche-section span,
+html.dark-mode .recherche-section small {
+    color: var(--slate);
+}
+
+/* Champs dans la section recherche */
+
+html.dark-mode .recherche-section input,
+html.dark-mode .recherche-section textarea,
+html.dark-mode .recherche-section select {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .recherche-section input::placeholder,
+html.dark-mode .recherche-section textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .recherche-section input:focus,
+html.dark-mode .recherche-section textarea:focus,
+html.dark-mode .recherche-section select:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+/* Filtres / onglets dans la section */
+
+html.dark-mode .recherche-section button,
+html.dark-mode .recherche-section a {
+    color: var(--ink);
+}
+
+html.dark-mode .recherche-section button:hover,
+html.dark-mode .recherche-section a:hover {
+    color: var(--gold-dark);
+    background: var(--bg-soft);
+}
+
+html.dark-mode .recherche-section .is-active,
+html.dark-mode .recherche-section .active {
+    color: var(--gold-dark);
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+}
+
+/* Cartes de résultats éventuelles */
+
+html.dark-mode .recherche-section .recherche-card,
+html.dark-mode .recherche-section .recherche-item,
+html.dark-mode .recherche-section article {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .recherche-section .recherche-card:hover,
+html.dark-mode .recherche-section .recherche-item:hover {
+    background: #232B34;
+    border-color: var(--gold-dark);
+}
+/* ==========================================================================
+   VUE ME (candidat) — me-page, hero-profile, identityModal
+   ========================================================================== */
+
+/* Wrapper général de la page */
+
+html.dark-mode .me-page {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+/* Section héro (bandeau profil) */
+
+html.dark-mode .hero-profile {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .hero-profile h1,
+html.dark-mode .hero-profile h2,
+html.dark-mode .hero-profile h3,
+html.dark-mode .hero-profile strong {
+    color: var(--ink);
+}
+
+html.dark-mode .hero-profile p,
+html.dark-mode .hero-profile span,
+html.dark-mode .hero-profile small {
+    color: var(--slate);
+}
+
+html.dark-mode .hero-bottom {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+/* Avatar (dans hero-profile) */
+
+html.dark-mode .avatar-wrapper {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .avatar-wrapper img {
+    background: var(--bg-soft);
+}
+
+/* Modale d'identité (#identityModal) */
+
+html.dark-mode .modal.is-open {
+    background: transparent; /* l'overlay est géré par .modal-overlay */
+}
+
+html.dark-mode #identityModal .modal-content,
+html.dark-mode .modal-content.large {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7);
+}
+
+html.dark-mode #identityModal .modal-content h2,
+html.dark-mode #identityModal .modal-content h3,
+html.dark-mode #identityModal .modal-content strong,
+html.dark-mode #identityModal .modal-content label {
+    color: var(--ink);
+}
+
+html.dark-mode #identityModal .modal-content p,
+html.dark-mode #identityModal .modal-content span,
+html.dark-mode #identityModal .modal-content small {
+    color: var(--slate);
+}
+
+html.dark-mode #identityModal .modal-content input,
+html.dark-mode #identityModal .modal-content textarea,
+html.dark-mode #identityModal .modal-content select {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode #identityModal .modal-content input::placeholder,
+html.dark-mode #identityModal .modal-content textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode #identityModal .modal-content input:focus,
+html.dark-mode #identityModal .modal-content textarea:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+html.dark-mode #identityModal .modal-content button {
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode #identityModal .modal-content button:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Overlay de modale (au cas où il serait dans .modal) */
+
+html.dark-mode .modal {
+    background: rgba(0, 0, 0, .7);
+}
+/* ==========================================================================
+   MODALE IDENTITY — ciblage précis de .modal-content.large
+   ========================================================================== */
+
+html.dark-mode #identityModal .modal-content,
+html.dark-mode #identityModal .modal-content.large {
+    background: var(--card) !important;
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7) !important;
+}
+
+html.dark-mode #identityModal .modal-content h2,
+html.dark-mode #identityModal .modal-content h3,
+html.dark-mode #identityModal .modal-content strong,
+html.dark-mode #identityModal .modal-content label {
+    color: var(--ink) !important;
+}
+
+html.dark-mode #identityModal .modal-content p,
+html.dark-mode #identityModal .modal-content span,
+html.dark-mode #identityModal .modal-content small {
+    color: var(--slate) !important;
+}
+
+html.dark-mode #identityModal .modal-content input,
+html.dark-mode #identityModal .modal-content textarea,
+html.dark-mode #identityModal .modal-content select {
+    background: var(--bg-soft) !important;
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+}
+
+html.dark-mode #identityModal .modal-content input::placeholder,
+html.dark-mode #identityModal .modal-content textarea::placeholder {
+    color: var(--slate) !important;
+}
+
+html.dark-mode #identityModal .modal-content button {
+    color: var(--ink) !important;
+    border-color: var(--line) !important;
+}
+
+html.dark-mode #identityModal .modal-content button:hover {
+    background: var(--bg-soft) !important;
+    border-color: var(--gold-dark) !important;
+    color: var(--gold-dark) !important;
+}
+
+html.dark-mode #identityModal .modal-close,
+html.dark-mode #identityModal .close {
+    background: var(--bg-soft) !important;
+    color: var(--slate) !important;
+}
+
+html.dark-mode #identityModal .modal-close:hover,
+html.dark-mode #identityModal .close:hover {
+    background: #2C3641 !important;
+    color: var(--danger) !important;
+}
+/* ============================================================
+   FORÇAGE FINAL — modale identité
+   ============================================================ */
+html.dark-mode #identityModal div.modal-content.large,
+html.dark-mode #identityModal div.modal-content {
+    background: #1E262F !important;
+    color: #F1F5FB !important;
+    border-color: #2C3641 !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7) !important;
+}
+/* ==========================================================================
+   VUE ACCUEIL RECRUTEUR — rh-*
+   ========================================================================== */
+
+/* Bandeau d'introduction */
+
+html.dark-mode .rh-intro-content {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .rh-intro-content h1,
+html.dark-mode .rh-intro-content h2,
+html.dark-mode .rh-intro-content h3,
+html.dark-mode .rh-intro-content strong {
+    color: var(--ink);
+}
+
+html.dark-mode .rh-intro-content p,
+html.dark-mode .rh-intro-content span,
+html.dark-mode .rh-intro-content small {
+    color: var(--slate);
+}
+
+/* Carte candidat */
+
+html.dark-mode .rh-candidate-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .rh-candidate-card:hover {
+    background: #232B34;
+    border-color: var(--gold-dark);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+}
+
+html.dark-mode .rh-candidate-card h2,
+html.dark-mode .rh-candidate-card h3,
+html.dark-mode .rh-candidate-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .rh-candidate-card p,
+html.dark-mode .rh-candidate-card span,
+html.dark-mode .rh-candidate-card small {
+    color: var(--slate);
+}
+
+/* Bouton profil */
+
+html.dark-mode .rh-profile-button {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .rh-profile-button:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Chips / tags (compétences, filtres) */
+
+html.dark-mode .rh-tag-chip {
+    background: var(--bg-soft);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .rh-tag-chip:hover {
+    background: #2C3641;
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Logo entreprise (image de fond dans les cartes) */
+
+html.dark-mode .rh-company-logo {
+    background: var(--bg-soft);
+    border-color: var(--line);
+}
+
+html.dark-mode .rh-company-logo img {
+    background: transparent;
+}
+/* ==========================================================================
+   VUE ENTREPRISE (recruteur) — entreprise-*
+   ========================================================================== */
+
+/* En-tête de la page entreprise */
+
+html.dark-mode .entreprise-header-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .entreprise-header-card h1,
+html.dark-mode .entreprise-header-card h2,
+html.dark-mode .entreprise-header-card h3,
+html.dark-mode .entreprise-header-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .entreprise-header-card p,
+html.dark-mode .entreprise-header-card span,
+html.dark-mode .entreprise-header-card small {
+    color: var(--slate);
+}
+
+/* Cartes de contenu (description, infos, etc.) */
+
+html.dark-mode .entreprise-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .entreprise-card:hover {
+    background: #232B34;
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .entreprise-description-card {
+    background: var(--card);
+    border-color: var(--line);
+}
+
+html.dark-mode .entreprise-card h2,
+html.dark-mode .entreprise-card h3,
+html.dark-mode .entreprise-card strong,
+html.dark-mode .entreprise-card label {
+    color: var(--ink);
+}
+
+html.dark-mode .entreprise-card p,
+html.dark-mode .entreprise-card span,
+html.dark-mode .entreprise-card small {
+    color: var(--slate);
+}
+
+/* Champs de formulaire dans les cartes */
+
+html.dark-mode .entreprise-card input,
+html.dark-mode .entreprise-card textarea,
+html.dark-mode .entreprise-card select {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .entreprise-card input::placeholder,
+html.dark-mode .entreprise-card textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .entreprise-card input:focus,
+html.dark-mode .entreprise-card textarea:focus,
+html.dark-mode .entreprise-card select:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+/* Modale */
+
+html.dark-mode .entreprise-modal-box {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7);
+}
+
+html.dark-mode .entreprise-modal-box h2,
+html.dark-mode .entreprise-modal-box h3,
+html.dark-mode .entreprise-modal-box strong,
+html.dark-mode .entreprise-modal-box label {
+    color: var(--ink);
+}
+
+html.dark-mode .entreprise-modal-box p,
+html.dark-mode .entreprise-modal-box span,
+html.dark-mode .entreprise-modal-box small {
+    color: var(--slate);
+}
+
+html.dark-mode .entreprise-modal-box input,
+html.dark-mode .entreprise-modal-box textarea,
+html.dark-mode .entreprise-modal-box select {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .entreprise-modal-box input::placeholder,
+html.dark-mode .entreprise-modal-box textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .entreprise-modal-overlay {
+    background: rgba(0, 0, 0, .7);
+}
+
+/* Bouton fermer la modale */
+
+html.dark-mode .entreprise-modal-close {
+    background: var(--bg-soft);
+    color: var(--slate);
+    border-color: var(--line);
+}
+
+html.dark-mode .entreprise-modal-close:hover {
+    background: #2C3641;
+    color: var(--danger);
+}
+
+/* Bouton annuler du formulaire */
+
+html.dark-mode .btn-form-cancel {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .btn-form-cancel:hover {
+    background: #2C3641;
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+/* ==========================================================================
+   VUE MES OFFRES (recruteur) — mo-*
+   ========================================================================== */
+
+/* Barre de recherche */
+
+html.dark-mode .mo-search-bar {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .mo-search-bar input {
+    background: transparent;
+    color: var(--ink);
+}
+
+html.dark-mode .mo-search-bar input::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .mo-search-bar i {
+    color: var(--slate);
+}
+
+html.dark-mode .mo-search-bar:focus-within {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+/* Boutons de filtre */
+
+html.dark-mode .mo-filter {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .mo-filter:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+html.dark-mode .mo-filter.active,
+html.dark-mode .mo-filter.is-active {
+    background: var(--gold-dark);
+    color: #0F1419;
+    border-color: var(--gold-dark);
+}
+/* ==========================================================================
+   VUE PUBLIER UNE OFFRE (recruteur) — formulaire multi-étapes
+   ========================================================================== */
+
+/* Sections du formulaire */
+
+html.dark-mode .form-section {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .campaign-section,
+html.dark-mode .posts-section {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .form-section h2,
+html.dark-mode .form-section h3,
+html.dark-mode .form-section strong,
+html.dark-mode .form-section label {
+    color: var(--ink);
+}
+
+html.dark-mode .form-section p,
+html.dark-mode .form-section span,
+html.dark-mode .form-section small {
+    color: var(--slate);
+}
+
+/* Champs de formulaire dans les sections */
+
+html.dark-mode .form-section input,
+html.dark-mode .form-section textarea,
+html.dark-mode .form-section select {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .form-section input::placeholder,
+html.dark-mode .form-section textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .form-section input:focus,
+html.dark-mode .form-section textarea:focus,
+html.dark-mode .form-section select:focus {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+/* Carte d'aperçu / post preview */
+
+html.dark-mode .post-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .post-card h2,
+html.dark-mode .post-card h3,
+html.dark-mode .post-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .post-card p,
+html.dark-mode .post-card span,
+html.dark-mode .post-card small {
+    color: var(--slate);
+}
+
+/* Options de compétences (cases à cocher stylisées) */
+
+html.dark-mode .competence-option {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .competence-option:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .competence-option input:checked + *,
+html.dark-mode .competence-option input:checked ~ * {
+    color: var(--gold-dark);
+}
+
+html.dark-mode .competence-option.is-checked,
+html.dark-mode .competence-option.selected {
+    background: rgba(228, 168, 59, .1);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Boutons d'action (ajouter compétence, document) */
+
+html.dark-mode .btn-add-custom,
+html.dark-mode .btn-add-document {
+    background: var(--bg-soft);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .btn-add-custom:hover,
+html.dark-mode .btn-add-document:hover {
+    background: #2C3641;
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Résumé (compteur de posts, totaux) */
+
+html.dark-mode .summary-post-count {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .summary-post-count strong,
+html.dark-mode .summary-post-count span {
+    color: var(--ink);
+}
+
+html.dark-mode .summary-post-count small {
+    color: var(--slate);
+}
+
+/* Modales éventuelles dans le formulaire */
+
+html.dark-mode .form-section .modal-content,
+html.dark-mode .campaign-section .modal-content,
+html.dark-mode .posts-section .modal-content {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+}
+/* ==========================================================================
+   VUE CANDIDATURE DÉTAIL (recruteur) — cr-*
+   ========================================================================== */
+
+/* Bouton retour */
+
+html.dark-mode .cr-detail-back {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cr-detail-back:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Skeleton de chargement */
+
+html.dark-mode .cr-skel-header,
+html.dark-mode .cr-skel-card {
+    background: var(--card);
+    border-color: var(--line);
+}
+
+html.dark-mode .cr-skel-header *,
+html.dark-mode .cr-skel-card * {
+    background: var(--bg-soft) !important;
+}
+
+/* État d'erreur */
+
+html.dark-mode .cr-detail-error {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--slate);
+}
+
+html.dark-mode .cr-detail-error h2,
+html.dark-mode .cr-detail-error h3,
+html.dark-mode .cr-detail-error strong {
+    color: var(--ink);
+}
+
+html.dark-mode .cr-detail-error i {
+    color: var(--danger);
+}
+
+/* Cartes de détail */
+
+html.dark-mode .cr-detail-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cr-detail-card h2,
+html.dark-mode .cr-detail-card h3,
+html.dark-mode .cr-detail-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .cr-detail-card p,
+html.dark-mode .cr-detail-card span,
+html.dark-mode .cr-detail-card small,
+html.dark-mode .cr-detail-card label {
+    color: var(--slate);
+}
+
+/* Section de gestion du statut */
+
+html.dark-mode .cr-status-management {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cr-status-management h2,
+html.dark-mode .cr-status-management h3,
+html.dark-mode .cr-status-management strong {
+    color: var(--ink);
+}
+
+html.dark-mode .cr-status-management p,
+html.dark-mode .cr-status-management span,
+html.dark-mode .cr-status-management small {
+    color: var(--slate);
+}
+
+/* Boutons */
+
+html.dark-mode .cr-btn.cr-btn-primary {
+    background: var(--gold-dark);
+    color: #0F1419;
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .cr-btn.cr-btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+html.dark-mode .cr-btn.cr-btn-secondary {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .cr-btn.cr-btn-secondary:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Icône de document */
+
+html.dark-mode .cr-document-icon {
+    background: var(--bg-soft);
+    color: var(--gold-dark);
+    border-color: var(--line);
+}
+
+/* Bouton document */
+
+html.dark-mode .cr-doc-btn {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cr-doc-btn:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Modale */
+
+html.dark-mode .cr-modal-content {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7);
+}
+
+html.dark-mode .cr-modal-content h2,
+html.dark-mode .cr-modal-content h3,
+html.dark-mode .cr-modal-content strong,
+html.dark-mode .cr-modal-content label {
+    color: var(--ink);
+}
+
+html.dark-mode .cr-modal-content p,
+html.dark-mode .cr-modal-content span,
+html.dark-mode .cr-modal-content small {
+    color: var(--slate);
+}
+
+html.dark-mode .cr-modal-content input,
+html.dark-mode .cr-modal-content textarea,
+html.dark-mode .cr-modal-content select {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .cr-modal-content input::placeholder,
+html.dark-mode .cr-modal-content textarea::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .cr-modal-close {
+    background: var(--bg-soft);
+    color: var(--slate);
+    border-color: var(--line);
+}
+
+html.dark-mode .cr-modal-close:hover {
+    background: #2C3641;
+    color: var(--danger);
+}
+
+html.dark-mode .cr-modal-overlay {
+    background: rgba(0, 0, 0, .7);
+}
+/* ==========================================================================
+   VUE LISTE CANDIDATURES (recruteur) — cr-list-*, cr-search-*, cr-filter-*
+   ========================================================================== */
+
+/* Barre de recherche */
+
+html.dark-mode .cr-search-bar {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cr-search-bar input {
+    background: transparent;
+    color: var(--ink);
+}
+
+html.dark-mode .cr-search-bar input::placeholder {
+    color: var(--slate);
+}
+
+html.dark-mode .cr-search-bar i {
+    color: var(--slate);
+}
+
+html.dark-mode .cr-search-bar:focus-within {
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(228, 168, 59, .15);
+}
+
+/* Bouton effacer la recherche */
+
+html.dark-mode .cr-search-clear {
+    background: var(--bg-soft);
+    color: var(--slate);
+    border-color: var(--line);
+}
+
+html.dark-mode .cr-search-clear:hover {
+    background: #2C3641;
+    color: var(--danger);
+}
+
+/* Bouton effacer les filtres */
+
+html.dark-mode .cr-filter-clear {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .cr-filter-clear:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* En-tête de la liste */
+
+html.dark-mode .cr-list-header {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cr-list-header h2,
+html.dark-mode .cr-list-header h3,
+html.dark-mode .cr-list-header strong {
+    color: var(--ink);
+}
+
+/* Compteur de la liste */
+
+html.dark-mode .cr-list-count {
+    background: var(--bg-soft);
+    color: var(--slate);
+    border-color: var(--line);
+}
+
+/* Liste elle-même */
+
+html.dark-mode .cr-list {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+/* Items de la liste (au cas où ils apparaîtraient en dessous) */
+
+html.dark-mode .cr-list-item,
+html.dark-mode .cr-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .cr-list-item:hover,
+html.dark-mode .cr-card:hover {
+    background: #232B34;
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .cr-list-item strong,
+html.dark-mode .cr-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .cr-list-item p,
+html.dark-mode .cr-list-item span,
+html.dark-mode .cr-list-item small,
+html.dark-mode .cr-card p,
+html.dark-mode .cr-card span,
+html.dark-mode .cr-card small {
+    color: var(--slate);
+}
+
+/* État vide */
+
+html.dark-mode .cr-list-empty,
+html.dark-mode .cr-empty {
+    background: var(--card);
+    color: var(--slate);
+    border-color: var(--line);
+}
+
+html.dark-mode .cr-list-empty i,
+html.dark-mode .cr-empty i {
+    color: var(--gold-dark);
+}
+/* ==========================================================================
+   VUE DÉTAIL OFFRE (recruteur) — od-*
+   ========================================================================== */
+
+/* Bouton retour */
+
+html.dark-mode .od-back-btn {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .od-back-btn:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Tags (statut, catégorie, etc.) */
+
+html.dark-mode .od-tag {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .od-tag:hover {
+    background: #2C3641;
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Chips (compétences, mots-clés, info) */
+
+html.dark-mode .od-chip {
+    background: var(--bg-soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html.dark-mode .od-chip:hover {
+    background: #2C3641;
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Cartes génériques de la vue détail offre (au cas où) */
+
+html.dark-mode .od-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .od-card:hover {
+    border-color: var(--gold-dark);
+    background: #232B34;
+}
+
+html.dark-mode .od-card h2,
+html.dark-mode .od-card h3,
+html.dark-mode .od-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .od-card p,
+html.dark-mode .od-card span,
+html.dark-mode .od-card small {
+    color: var(--slate);
+}
+
+/* Stats de l'offre (nb candidatures, vues, etc.) */
+
+html.dark-mode .od-stat {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .od-stat strong {
+    color: var(--ink);
+}
+
+html.dark-mode .od-stat span,
+html.dark-mode .od-stat small {
+    color: var(--slate);
+}
+
+/* Boutons secondaires */
+
+html.dark-mode .od-btn-secondary,
+html.dark-mode .od-btn-light {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .od-btn-secondary:hover,
+html.dark-mode .od-btn-light:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Bouton principal */
+
+html.dark-mode .od-btn-primary {
+    background: var(--gold-dark);
+    color: #0F1419;
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .od-btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+/* Modales éventuelles */
+
+html.dark-mode .od-modal-content,
+html.dark-mode .od-modal-dialog {
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .7);
+}
+
+html.dark-mode .od-modal-content h2,
+html.dark-mode .od-modal-content h3,
+html.dark-mode .od-modal-content strong {
+    color: var(--ink);
+}
+
+html.dark-mode .od-modal-content p,
+html.dark-mode .od-modal-content span,
+html.dark-mode .od-modal-content small {
+    color: var(--slate);
+}
+
+html.dark-mode .od-modal-overlay {
+    background: rgba(0, 0, 0, .7);
+}
+
+/* Toast */
+
+html.dark-mode .od-toast {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+/* ==========================================================================
+   VUE PRÉSÉLECTIONNÉS (recruteur) — rp-*
+   ========================================================================== */
+
+html.dark-mode .rp-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .rp-card:hover {
+    background: #232B34;
+    border-color: var(--gold-dark);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+}
+
+html.dark-mode .rp-card h2,
+html.dark-mode .rp-card h3,
+html.dark-mode .rp-card strong {
+    color: var(--ink);
+}
+
+html.dark-mode .rp-card p,
+html.dark-mode .rp-card span,
+html.dark-mode .rp-card small {
+    color: var(--slate);
+}
+
+/* Avatar dans la carte */
+
+html.dark-mode .rp-card img {
+    background: var(--bg-soft);
+}
+
+/* Boutons dans la carte */
+
+html.dark-mode .rp-card button {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .rp-card button:hover {
+    background: var(--bg-soft);
+    border-color: var(--gold-dark);
+    color: var(--gold-dark);
+}
+
+/* Bouton principal dans la carte */
+
+html.dark-mode .rp-card .rp-btn-primary,
+html.dark-mode .rp-card button.rp-btn-primary {
+    background: var(--gold-dark);
+    color: #0F1419;
+    border-color: var(--gold-dark);
+}
+
+html.dark-mode .rp-card .rp-btn-primary:hover,
+html.dark-mode .rp-card button.rp-btn-primary:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+/* Autres classes potentielles de la vue */
+
+html.dark-mode .rp-list,
+html.dark-mode .rp-empty,
+html.dark-mode .rp-sidebar-card {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+html.dark-mode .rp-empty {
+    color: var(--slate);
+}
+/* ==========================================================================
+   BOUTON PROFIL — Avatar avec indicateur de clic
+   ========================================================================== */
+
+.profile-btn {
+    /* On garde les styles existants, on ajuste juste le padding */
+    padding: 3px 10px 3px 3px;
+    transition: all 0.2s ease;
+}
+
+/* Wrapper autour de l'avatar — position relative pour accueillir le chevron */
+.profile-avatar-wrapper {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+}
+
+.profile-avatar-wrapper .profile-avatar {
+    width: 100%;
+    height: 100%;
+}
+
+/* Le petit chevron rond en bas à droite de l'avatar */
+
+.profile-avatar-chevron {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+
+    width: 14px;
+    height: 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--gold);
+    color: #fff;
+
+    border: 2px solid #fff;
+    border-radius: 50%;
+
+    font-size: 7px;
+    line-height: 1;
+
+    pointer-events: none;
+
+    box-shadow: 0 2px 6px rgba(16, 35, 59, 0.2);
+
+    transition: transform 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.profile-avatar-chevron i {
+    display: block;
+    font-size: 7px;
+    transform: translateY(-1px);
+}
+
+/* Au survol du bouton profil : le chevron s'agrandit légèrement */
+.profile-btn:hover .profile-avatar-chevron {
+    transform: scale(1.15);
+    background: var(--gold-dark);
+}
+
+/* Rotation du chevron quand le menu est ouvert */
+.profile-btn[aria-expanded="true"] .profile-avatar-chevron {
+    transform: rotate(180deg);
+}
+
+/* En mode sombre */
+
+html.dark-mode .profile-avatar-chevron {
+    background: var(--gold-dark);
+    color: #0F1419;
+    border-color: var(--card);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+html.dark-mode .profile-btn:hover .profile-avatar-chevron {
+    background: var(--gold);
+}
+
+/* Masquer l'ancien chevron à droite du nom s'il existe encore */
+.profile-btn > i.fa-chevron-down {
+    display: none;
+}
+
+/* Responsive : sur mobile, on garde l'avatar + le chevron */
+@media (max-width: 680px) {
+    .profile-btn {
+        padding: 3px;
+    }
+}
+/* Masquer le nom à droite du bouton profil (côté recruteur) */
+.profile-btn .profile-name {
+    display: none;
+}

@@ -1,0 +1,26 @@
+
+# Configuration et secrets
+.env
+.env.*
+!.env.example
+config/config.php
+
+
+config/mail_log.json
+
+# Fichiers personnels des utilisateurs
+uploads/
+
+# Dépendances Composer
+vendor/
+
+# Sauvegardes et fichiers temporaires
+*.sql
+*.zip
+*.bak
+*.log
+*.tmp
+
+# Système
+.DS_Store
+Thumbs.db

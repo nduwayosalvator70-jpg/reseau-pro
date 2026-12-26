@@ -1,0 +1,2115 @@
+/* =========================================================
+   ADMIN — DEMANDES RECRUTEUR
+   RéseauPro
+   ========================================================= */
+
+.admin-demandes {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.demandes-page-header {
+    margin-bottom: 26px;
+}
+
+.page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.demandes-page-header h1 {
+    margin: 0;
+    color: #10233b;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+.demandes-page-header p {
+    margin: 8px 0 0;
+    max-width: 700px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   ALERTES
+   ========================================================= */
+
+.admin-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid transparent;
+}
+
+.admin-alert.success {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.admin-alert.error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+/* =========================================================
+   STATISTIQUES
+   ========================================================= */
+
+.demande-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.demande-stat-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 94px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    cursor: pointer;
+    text-align: left;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.demande-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+}
+
+.demande-stat-card.active {
+    border-color: #10233b;
+    box-shadow: 0 0 0 2px rgba(16, 35, 59, 0.08);
+}
+
+.demande-stat-icon {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #10233b;
+    font-size: 18px;
+}
+
+.demande-stat-card.pending .demande-stat-icon {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.demande-stat-card.approved .demande-stat-icon {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.demande-stat-card.rejected .demande-stat-icon {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.demande-stat-content {
+    min-width: 0;
+}
+
+.demande-stat-number {
+    display: block;
+    margin-bottom: 3px;
+    color: #10233b;
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1;
+}
+
+.demande-stat-label {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   TOOLBAR
+   ========================================================= */
+
+.demandes-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.demandes-search {
+    position: relative;
+    flex: 1;
+    max-width: 520px;
+}
+
+.demandes-search i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    z-index: 1;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.demandes-search input {
+    width: 100%;
+    height: 46px;
+    padding: 0 16px 0 42px;
+    box-sizing: border-box;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    outline: none;
+    background: #ffffff;
+    color: #10233b;
+    font-size: 14px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.demandes-search input::placeholder {
+    color: #94a3b8;
+}
+
+.demandes-search input:focus {
+    border-color: #94a3b8;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.14);
+}
+
+#statutFilter {
+    min-width: 190px;
+    height: 46px;
+    padding: 0 38px 0 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    outline: none;
+    background: #ffffff;
+    color: #334155;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#statutFilter:focus {
+    border-color: #94a3b8;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.14);
+}
+
+/* =========================================================
+   LISTE
+   ========================================================= */
+
+.demandes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.demande-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    transition:
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.demande-card:hover {
+    border-color: #d7dee7;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.055);
+    transform: translateY(-1px);
+}
+
+.demande-card-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    flex: 1;
+}
+
+.demande-user {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 230px;
+}
+
+.demande-avatar {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e8eef5;
+    color: #10233b;
+    font-size: 16px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.demande-user-info {
+    min-width: 0;
+}
+
+.demande-user-name {
+    margin: 0 0 3px;
+    color: #10233b;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.demande-user-email {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.demande-company {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 220px;
+    flex: 1;
+}
+
+.company-icon {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #10233b;
+    font-size: 16px;
+}
+
+.demande-company-info {
+    min-width: 0;
+}
+
+.demande-company-name {
+    margin: 0 0 3px;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.demande-company-sector {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.demande-date {
+    min-width: 125px;
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================================================
+   STATUT
+   ========================================================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 95px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-badge.pending,
+.status-badge.en-attente,
+.status-badge.en_attente {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.status-badge.approved,
+.status-badge.approuvee {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.status-badge.rejected,
+.status-badge.rejetee {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+/* =========================================================
+   BOUTON VOIR
+   ========================================================= */
+
+.btn-view-demande {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 88px;
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #10233b;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn-view-demande:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   AUCUN RESULTAT
+   ========================================================= */
+
+.demandes-empty {
+    padding: 60px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 15px;
+}
+
+.demandes-empty-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 20px;
+}
+
+.demandes-empty h3 {
+    margin: 0 0 7px;
+    color: #334155;
+    font-size: 16px;
+}
+
+.demandes-empty p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+.admin-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+}
+
+.admin-modal.is-open {
+    display: block;
+}
+
+.admin-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+.admin-modal-box {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 32px);
+    max-width: 720px;
+    max-height: calc(100vh - 40px);
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 25px 70px rgba(15, 23, 42, 0.25);
+    animation: demandeModalIn 0.2s ease-out;
+}
+
+@keyframes demandeModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   MODAL HEADER
+   ========================================================= */
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.modal-eyebrow {
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#demandeModalTitle {
+    margin: 0;
+    color: #10233b;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+#closeDemandeModal {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 16px;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+#closeDemandeModal:hover {
+    background: #f1f5f9;
+    color: #10233b;
+}
+
+/* =========================================================
+   MODAL BODY
+   ========================================================= */
+
+.admin-modal-body {
+    padding: 22px 24px;
+    overflow-y: auto;
+}
+
+.modal-section {
+    margin-bottom: 22px;
+}
+
+.modal-section:last-child {
+    margin-bottom: 0;
+}
+
+.modal-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.modal-section-title i {
+    color: #64748b;
+}
+
+.modal-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.modal-info-item {
+    padding: 12px 13px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.modal-info-label {
+    display: block;
+    margin-bottom: 4px;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.modal-info-value {
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+#modalUserName {
+    font-weight: 700;
+    color: #10233b;
+}
+
+#modalDescription {
+    margin: 0;
+    padding: 14px;
+    min-height: 70px;
+    border-radius: 11px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+.modal-document {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #10233b;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.modal-document:hover {
+    background: #e2e8f0;
+}
+
+#adminCommentSection {
+    padding: 14px;
+    border: 1px solid #fecaca;
+    border-radius: 11px;
+    background: #fff7f7;
+}
+
+#modalAdminComment {
+    margin: 0;
+    color: #991b1b;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+/* =========================================================
+   MODAL FOOTER
+   ========================================================= */
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 17px 24px;
+    border-top: 1px solid #eef2f7;
+    background: #ffffff;
+}
+
+.modal-action-form {
+    margin: 0;
+}
+
+.btn-modal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.btn-modal:hover {
+    transform: translateY(-1px);
+}
+
+.btn-approve {
+    border: 1px solid #15803d;
+    background: #15803d;
+    color: #ffffff;
+}
+
+.btn-approve:hover {
+    background: #166534;
+    box-shadow: 0 5px 15px rgba(22, 101, 52, 0.18);
+}
+
+.btn-reject {
+    border: 1px solid #dc2626;
+    background: #ffffff;
+    color: #dc2626;
+}
+
+.btn-reject:hover {
+    background: #fef2f2;
+}
+
+.btn-cancel {
+    border: 1px solid #dbe2ea;
+    background: #ffffff;
+    color: #475569;
+}
+
+.btn-cancel:hover {
+    background: #f8fafc;
+}
+
+/* =========================================================
+   FORMULAIRE REJET
+   ========================================================= */
+
+.reject-form {
+    display: none;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.reject-form.is-visible {
+    display: block;
+}
+
+.reject-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.reject-form textarea {
+    width: 100%;
+    min-height: 105px;
+    padding: 12px 13px;
+    box-sizing: border-box;
+    resize: vertical;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    outline: none;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.reject-form textarea:focus {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.09);
+}
+
+.reject-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 10px;
+}
+
+.btn-confirm-reject {
+    border: 1px solid #dc2626;
+    background: #dc2626;
+    color: #ffffff;
+}
+
+.btn-confirm-reject:hover {
+    background: #b91c1c;
+}
+
+/* =========================================================
+   DEMANDE DEJA TRAITEE
+   ========================================================= */
+
+.demande-treated-message {
+    margin-right: auto;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   RESPONSIVE TABLETTE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .demande-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .demande-card {
+        align-items: flex-start;
+    }
+
+    .demande-card-main {
+        flex-wrap: wrap;
+    }
+
+    .demande-date {
+        text-align: left;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .admin-demandes {
+        padding: 20px 15px;
+    }
+
+    .demandes-page-header h1 {
+        font-size: 25px;
+    }
+
+    .demande-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .demande-stat-card {
+        min-height: 82px;
+        padding: 13px;
+    }
+
+    .demande-stat-icon {
+        flex-basis: 38px;
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .demande-stat-number {
+        font-size: 21px;
+    }
+
+    .demande-stat-label {
+        font-size: 11px;
+    }
+
+    .demandes-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .demandes-search {
+        max-width: none;
+    }
+
+    #statutFilter {
+        width: 100%;
+    }
+
+    .demande-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .demande-card-main {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .demande-user,
+    .demande-company {
+        min-width: 0;
+    }
+
+    .demande-date {
+        min-width: 0;
+    }
+
+    .status-badge {
+        align-self: flex-start;
+    }
+
+    .btn-view-demande {
+        width: 100%;
+    }
+
+    .admin-modal-box {
+        width: calc(100% - 20px);
+        max-height: calc(100vh - 20px);
+        margin: 10px auto;
+        border-radius: 15px;
+    }
+
+    .modal-header {
+        padding: 17px;
+    }
+
+    .admin-modal-body {
+        padding: 17px;
+    }
+
+    .modal-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-footer {
+        flex-wrap: wrap;
+        padding: 14px 17px;
+    }
+
+    .modal-footer > * {
+        flex: 1;
+    }
+
+    .modal-footer .btn-modal {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   PETIT MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .admin-demandes {
+        padding: 15px 11px;
+    }
+
+    .demande-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .demande-stat-card {
+        min-height: 72px;
+    }
+
+    #demandeModalTitle {
+        font-size: 18px;
+    }
+
+    .reject-form-actions {
+        flex-direction: column;
+    }
+
+    .reject-form-actions .btn-modal {
+        width: 100%;
+    }
+}
+/* =========================================================
+   MODAL — DEMANDE RECRUTEUR
+   ========================================================= */
+
+.admin-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.admin-modal.is-open {
+    display: flex;
+}
+
+
+/* =========================================================
+   ARRIÈRE-PLAN
+   ========================================================= */
+
+.admin-modal-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(15, 23, 42, 0.65);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    animation: modalBackdropIn 0.2s ease;
+}
+
+
+/* =========================================================
+   BOÎTE DU MODAL
+   ========================================================= */
+
+.admin-modal-box {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+    border-radius: 18px;
+
+    box-shadow:
+        0 25px 70px rgba(15, 23, 42, 0.25),
+        0 8px 25px rgba(15, 23, 42, 0.12);
+
+    overflow: hidden;
+
+    animation: modalBoxIn 0.25s ease;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.admin-modal .modal-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 22px 26px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    background: #ffffff;
+}
+
+
+.admin-modal .modal-eyebrow {
+    margin-bottom: 5px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    color: #64748b;
+}
+
+
+.admin-modal .modal-header h2 {
+    margin: 0;
+
+    font-size: 22px;
+    line-height: 1.3;
+
+    font-weight: 700;
+
+    color: #0f172a;
+}
+
+
+/* =========================================================
+   BOUTON FERMER
+   ========================================================= */
+
+#closeDemandeModal {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #f1f5f9;
+    color: #475569;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+#closeDemandeModal:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================================================
+   CORPS DU MODAL
+   ========================================================= */
+
+.admin-modal .modal-body {
+    padding: 26px;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+
+.admin-modal .modal-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+
+.admin-modal .modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+.admin-modal .modal-body::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+
+.demande-modal-section {
+    margin-bottom: 24px;
+}
+
+
+.demande-modal-section:last-child {
+    margin-bottom: 0;
+}
+
+
+.demande-modal-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 0 0 14px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #0f172a;
+}
+
+
+.demande-modal-section-title i {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   INFORMATIONS UTILISATEUR
+   ========================================================= */
+
+.modal-user-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 16px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    background: #f8fafc;
+}
+
+
+.modal-user-avatar {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #e0e7ff;
+    color: #4338ca;
+
+    font-size: 18px;
+}
+
+
+.modal-user-info {
+    min-width: 0;
+}
+
+
+.modal-user-info strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #0f172a;
+}
+
+
+.modal-user-info span {
+    display: block;
+
+    font-size: 13px;
+
+    color: #64748b;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   GRILLE INFORMATIONS ENTREPRISE
+   ========================================================= */
+
+.demande-modal-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+
+.modal-info-item {
+    padding: 14px 16px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    background: #ffffff;
+}
+
+
+.modal-info-label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    color: #94a3b8;
+}
+
+
+.modal-info-value {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: #334155;
+
+    word-break: break-word;
+}
+
+
+.modal-info-value a {
+    color: #2563eb;
+
+    text-decoration: none;
+
+    word-break: break-all;
+}
+
+
+.modal-info-value a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.modal-description {
+    padding: 16px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #475569;
+
+    white-space: pre-line;
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   DOCUMENT JUSTIFICATIF
+   ========================================================= */
+
+.modal-document {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 14px 16px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    background: #ffffff;
+}
+
+
+.modal-document-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+
+.modal-document-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #fef2f2;
+    color: #dc2626;
+
+    font-size: 17px;
+}
+
+
+.modal-document-name {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #334155;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+.btn-document {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition: all 0.2s ease;
+}
+
+
+.btn-document:hover {
+    background: #dbeafe;
+}
+
+
+/* =========================================================
+   COMMENTAIRE ADMIN
+   ========================================================= */
+
+#adminCommentSection {
+    margin-top: 20px;
+}
+
+
+#modalAdminComment {
+    padding: 15px;
+
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+
+    background: #fffbeb;
+
+    color: #92400e;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    white-space: pre-line;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.admin-modal .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding: 18px 26px;
+
+    border-top: 1px solid #e5e7eb;
+
+    background: #f8fafc;
+}
+
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+#demandeActions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+
+    width: 100%;
+}
+
+
+#approveForm {
+    margin: 0;
+}
+
+
+.btn-approve,
+.btn-reject,
+.btn-confirm-reject,
+#openRejectBox,
+#cancelReject {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 10px 17px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+}
+
+
+.btn-approve {
+    border: 1px solid #16a34a;
+
+    background: #16a34a;
+    color: #ffffff;
+}
+
+
+.btn-approve:hover {
+    background: #15803d;
+    border-color: #15803d;
+
+    transform: translateY(-1px);
+}
+
+
+#openRejectBox {
+    border: 1px solid #fecaca;
+
+    background: #ffffff;
+    color: #dc2626;
+}
+
+
+#openRejectBox:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+
+/* =========================================================
+   ZONE REJET
+   ========================================================= */
+
+#rejectForm {
+    width: 100%;
+}
+
+
+.reject-box {
+    width: 100%;
+
+    padding: 16px;
+
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+
+    background: #fff7f7;
+
+    box-sizing: border-box;
+}
+
+
+.reject-box label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #991b1b;
+}
+
+
+#adminComment {
+    width: 100%;
+    min-height: 100px;
+
+    padding: 12px 14px;
+
+    box-sizing: border-box;
+
+    resize: vertical;
+
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #334155;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+#adminComment:focus {
+    border-color: #ef4444;
+
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.10);
+}
+
+
+.reject-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+
+    margin-top: 12px;
+}
+
+
+#cancelReject {
+    border: 1px solid #cbd5e1;
+
+    background: #ffffff;
+    color: #475569;
+}
+
+
+#cancelReject:hover {
+    background: #f1f5f9;
+}
+
+
+.btn-confirm-reject {
+    border: 1px solid #dc2626;
+
+    background: #dc2626;
+    color: #ffffff;
+}
+
+
+.btn-confirm-reject:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   ÉTAT DÉSACTIVÉ / CHARGEMENT
+   ========================================================= */
+
+.btn-approve:disabled,
+.btn-confirm-reject:disabled,
+#openRejectBox:disabled,
+#cancelReject:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes modalBackdropIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes modalBoxIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLETTE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .admin-modal {
+        padding: 12px;
+    }
+
+    .admin-modal-box {
+        max-height: 94vh;
+
+        border-radius: 15px;
+    }
+
+    .admin-modal .modal-header {
+        padding: 18px 20px;
+    }
+
+    .admin-modal .modal-header h2 {
+        font-size: 19px;
+    }
+
+    .admin-modal .modal-body {
+        padding: 20px;
+    }
+
+    .demande-modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-modal .modal-footer {
+        padding: 15px 20px;
+    }
+
+    #demandeActions {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .admin-modal {
+        padding: 0;
+    }
+
+    .admin-modal-box {
+        width: 100%;
+        max-width: none;
+        max-height: 100vh;
+
+        height: 100vh;
+
+        border-radius: 0;
+    }
+
+    .admin-modal .modal-header {
+        padding: 16px;
+    }
+
+    .admin-modal .modal-body {
+        padding: 16px;
+    }
+
+    .admin-modal .modal-footer {
+        padding: 14px 16px;
+    }
+
+    #demandeActions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #demandeActions form,
+    #approveForm,
+    #openRejectBox {
+        width: 100%;
+    }
+
+    .btn-approve,
+    #openRejectBox {
+        width: 100%;
+    }
+
+    .modal-document {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-document {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .reject-actions {
+        flex-direction: column;
+    }
+
+    #cancelReject,
+    .btn-confirm-reject {
+        width: 100%;
+    }
+}
+/* =========================================================
+MODAL DE CONFIRMATION — APPROBATION
+========================================================= */
+
+.admin-confirmation-modal {
+position: fixed;
+inset: 0;
+z-index: 100000;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+box-sizing: border-box;
+opacity: 0;
+visibility: hidden;
+pointer-events: none;
+transition:
+opacity 0.18s ease,
+visibility 0.18s ease;
+}
+
+.admin-confirmation-modal.is-open {
+opacity: 1;
+visibility: visible;
+pointer-events: auto;
+}
+
+/* =========================================================
+ARRIÈRE-PLAN
+========================================================= */
+
+.admin-confirmation-backdrop {
+position: absolute;
+inset: 0;
+background: rgba(15, 23, 42, 0.62);
+backdrop-filter: blur(5px);
+-webkit-backdrop-filter: blur(5px);
+}
+
+/* =========================================================
+BOÎTE
+========================================================= */
+
+.admin-confirmation-box {
+position: relative;
+z-index: 2;
+width: 100%;
+max-width: 450px;
+padding: 28px;
+box-sizing: border-box;
+border-radius: 18px;
+background: #ffffff;
+box-shadow:
+0 25px 70px rgba(15, 23, 42, 0.25),
+0 8px 25px rgba(15, 23, 42, 0.12);
+text-align: center;
+transform: translateY(12px) scale(0.97);
+transition:
+transform 0.2s ease,
+opacity 0.2s ease;
+}
+
+.admin-confirmation-modal.is-open
+.admin-confirmation-box {
+transform: translateY(0) scale(1);
+}
+
+/* =========================================================
+ICÔNE
+========================================================= */
+
+.admin-confirmation-icon {
+width: 58px;
+height: 58px;
+margin: 0 auto 18px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 50%;
+font-size: 23px;
+}
+
+.admin-confirmation-icon.success {
+background: #dcfce7;
+color: #15803d;
+}
+
+.admin-confirmation-icon.warning {
+background: #fef3c7;
+color: #d97706;
+}
+
+.admin-confirmation-icon.danger {
+background: #fee2e2;
+color: #dc2626;
+}
+
+/* =========================================================
+CONTENU
+========================================================= */
+
+.admin-confirmation-content h3 {
+margin: 0 0 9px;
+color: #0f172a;
+font-size: 20px;
+line-height: 1.35;
+font-weight: 750;
+}
+
+.admin-confirmation-content p {
+margin: 0 auto;
+max-width: 370px;
+color: #64748b;
+font-size: 13px;
+line-height: 1.65;
+}
+
+/* =========================================================
+ACTIONS
+========================================================= */
+
+.admin-confirmation-actions {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+margin-top: 24px;
+}
+
+/* =========================================================
+BOUTON ANNULER
+========================================================= */
+
+.admin-confirmation-cancel,
+.admin-confirmation-confirm {
+min-height: 42px;
+padding: 0 17px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+border-radius: 10px;
+font-family: inherit;
+font-size: 13px;
+font-weight: 700;
+cursor: pointer;
+transition:
+background 0.2s ease,
+border-color 0.2s ease,
+color 0.2s ease,
+transform 0.15s ease,
+box-shadow 0.2s ease;
+}
+
+/* =========================================================
+ANNULER
+========================================================= */
+
+.admin-confirmation-cancel {
+border: 1px solid #dbe2ea;
+background: #ffffff;
+color: #475569;
+}
+
+.admin-confirmation-cancel:hover {
+background: #f8fafc;
+border-color: #cbd5e1;
+transform: translateY(-1px);
+}
+
+/* =========================================================
+CONFIRMER — SUCCÈS
+========================================================= */
+
+.admin-confirmation-confirm.success {
+border: 1px solid #16a34a;
+background: #16a34a;
+color: #ffffff;
+}
+
+.admin-confirmation-confirm.success:hover {
+background: #15803d;
+border-color: #15803d;
+box-shadow:
+0 6px 18px rgba(22, 101, 52, 0.18);
+transform: translateY(-1px);
+}
+
+/* =========================================================
+CONFIRMER — WARNING
+========================================================= */
+
+.admin-confirmation-confirm.warning {
+border: 1px solid #d97706;
+background: #d97706;
+color: #ffffff;
+}
+
+.admin-confirmation-confirm.warning:hover {
+background: #b45309;
+border-color: #b45309;
+transform: translateY(-1px);
+}
+
+/* =========================================================
+CONFIRMER — DANGER
+========================================================= */
+
+.admin-confirmation-confirm.danger {
+border: 1px solid #dc2626;
+background: #dc2626;
+color: #ffffff;
+}
+
+.admin-confirmation-confirm.danger:hover {
+background: #b91c1c;
+border-color: #b91c1c;
+transform: translateY(-1px);
+}
+
+/* =========================================================
+FOCUS ACCESSIBLE
+========================================================= */
+
+.admin-confirmation-cancel:focus-visible,
+.admin-confirmation-confirm:focus-visible {
+outline: 3px solid rgba(37, 99, 235, 0.18);
+outline-offset: 2px;
+}
+
+/* =========================================================
+RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+
+.admin-confirmation-modal {
+    padding: 15px;
+}
+
+.admin-confirmation-box {
+    max-width: 100%;
+    padding: 24px 20px;
+    border-radius: 16px;
+}
+
+.admin-confirmation-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.admin-confirmation-content h3 {
+    font-size: 18px;
+}
+
+.admin-confirmation-content p {
+    font-size: 13px;
+}
+
+.admin-confirmation-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+}
+
+.admin-confirmation-cancel,
+.admin-confirmation-confirm {
+    width: 100%;
+}
+
+
+}
